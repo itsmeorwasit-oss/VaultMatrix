@@ -1,0 +1,2713 @@
+<div class="luxury-full-page-blackout">
+  <div class="luxury-vault-v3">
+    
+    <div class="gold-chassis-outer">
+      
+      <div class="gold-chassis-inner">
+        <div class="vault-stage-backdrop">
+
+          <div class="game-card-v3">
+            <h2 id="game-title-v3" class="metallic-gold-text">👑 Vault Matrix v3</h2>
+            <p id="game-subtitle-v3" class="luxury-sub-text">Breach safety protocols to extract items</p>
+
+            <div class="box-wrapper-v3">
+              <div id="surprise-box-v3" class="obsidian-vault-cube" role="button" aria-label="Engage extraction sequence" onclick="luxuryEngineV3.handleTap()">
+                <div class="vault-lid-v3"></div>
+                <div class="vault-body-v3">
+                  <div class="laser-seal-v"></div><div class="laser-seal-h"></div>
+                  <div class="digital-lock-core"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="counter-display-v3" id="counter-text-v3">Seals Broken: 0/10</div>
+            <button id="reset-btn-v3" class="premium-gold-btn" onclick="luxuryEngineV3.reset()" style="display: none;">Cycle Chamber Location</button>
+          </div>
+
+          <canvas id="confetti-canvas-v3"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Page Blackout & Bounds */
+  body, html, .luxury-full-page-blackout { background-color: #000000 !important; background: #000000 !important; margin: 0; padding: 0; }
+  .luxury-full-page-blackout { width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+  .luxury-vault-v3 { width: 100%; max-width: 440px; background: #000000 !important; border-radius: 20px; box-sizing: border-box; }
+  
+  /* Double Gold Border System Setup Component Styles */
+  .luxury-vault-v3 .gold-chassis-outer { padding: 5px; background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); border-radius: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95); }
+  .luxury-vault-v3 .gold-chassis-inner { padding: 4px; background: #000000 !important; border-radius: 15px; border: 2px solid #bf953f; }
+  .luxury-vault-v3 .vault-stage-backdrop { position: relative; background: #000000 !important; padding: 40px 25px; border-radius: 11px; overflow: hidden; }
+  .luxury-vault-v3 .game-card-v3 { position: relative; z-index: 2; text-align: center; width: 100%; }
+  
+  /* High Contrast Gold Typography */
+  .luxury-vault-v3 .metallic-gold-text { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 2px; margin: 0 0 5px 0; background: linear-gradient(to right, #bf953f 0%, #fcf6ba 50%, #aa771c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .luxury-vault-v3 .luxury-sub-text { font-family: sans-serif; color: #777777; font-size: 0.85rem; margin: 0 0 35px 0; }
+  
+  /* Maximized 140px Interactive Box Architecture */
+  .luxury-vault-v3 .box-wrapper-v3 { height: 165px; display: flex; justify-content: center; align-items: flex-end; margin-bottom: 35px; }
+  .luxury-vault-v3 .obsidian-vault-cube { width: 140px; height: 140px; position: relative; cursor: pointer; transition: transform 0.1s ease; }
+  .luxury-vault-v3 .obsidian-vault-cube:active { transform: scale(0.95); }
+  .luxury-vault-v3 .vault-lid-v3 { width: 154px; height: 32px; background: linear-gradient(135deg, #2e2e2e 0%, #0d0d0d 100%); border: 2.5px solid #bf953f; border-radius: 6px; position: absolute; top: 0; left: -7px; z-index: 4; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7); }
+  .luxury-vault-v3 .vault-body-v3 { width: 140px; height: 115px; background: linear-gradient(135deg, #1f1f1f 0%, #050505 100%); border: 2.5px solid #bf953f; position: absolute; bottom: 0; border-radius: 0 0 10px 10px; overflow: hidden; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.8); }
+  .luxury-vault-v3 .laser-seal-v { position: absolute; left: 56px; top: 0; width: 28px; height: 100%; background: linear-gradient(90deg, #aa771c, #fcf6ba, #aa771c); }
+  .luxury-vault-v3 .laser-seal-h { position: absolute; left: 0; top: 43px; width: 100%; height: 28px; background: linear-gradient(180deg, #aa771c, #fcf6ba, #aa771c); }
+  .luxury-vault-v3 .digital-lock-core { position: absolute; left: 50px; top: 37px; width: 40px; height: 40px; background: radial-gradient(circle, #222222, #000000); border-radius: 50%; border: 2.5px solid #bf953f; z-index: 5; box-shadow: inset 0 2px 4px rgba(255,255,255,0.2); }
+  
+  /* Component Base Controls */
+  .luxury-vault-v3 .counter-display-v3 { font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #fcf6ba; background-color: #000000; padding: 8px 22px; border-radius: 25px; display: inline-block; border: 1px solid #33240f; }
+  .luxury-vault-v3 .premium-gold-btn { background: linear-gradient(135deg, #bf953f, #fcf6ba, #aa771c); color: #000000; border: none; padding: 12px 28px; font-size: 0.9rem; font-weight: 800; border-radius: 4px; cursor: pointer; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
+  .luxury-vault-v3 #confetti-canvas-v3 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  
+  /* Rank Classification Badges (Worst to Best Progression Tier Layout) */
+  .luxury-vault-v3 .rank-badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px; }
+  .luxury-vault-v3 .rank-uncommon { background: rgba(166, 124, 82, 0.15); color: #cd7f32; border: 1px solid #cd7f32; }
+  .luxury-vault-v3 .rank-common { background: rgba(140, 140, 140, 0.15); color: #b5b5b5; border: 1px solid #555555; }
+  .luxury-vault-v3 .rank-rare { background: rgba(37, 99, 235, 0.15); color: #3b82f6; border: 1px solid #3b82f6; }
+  .luxury-vault-v3 .rank-legendary { background: rgba(217, 119, 6, 0.15); color: #f59e0b; border: 1px solid #f59e0b; }
+  .luxury-vault-v3 .rank-mythic { background: rgba(220, 38, 38, 0.15); color: #ef4444; border: 1px solid #ef4444; text-shadow: 0 0 5px #ef4444; }
+</style>
+
+<script>
+  const luxuryEngineV3 = {
+    maxTaps: 10, clicksLeft: 10, isOpened: false, rewardsDatabase: [], confettiArray: [], canvas: null, ctx: null,
+    init() {
+      this.canvas = document.getElementById("confetti-canvas-v3"); if (!this.canvas) return;
+      this.ctx = this.canvas.getContext("2d"); this.clicksLeft = this.maxTaps; this.isOpened = false;
+      this.buildRewardsDatabase(); this.resizeCanvas(); window.addEventListener('resize', () => this.resizeCanvas());
+    },
+    buildRewardsDatabase() {
+      this.rewardsDatabase = [];
+      const prefixes = ["Antique", "Royal", "Flawless", "Celestial", "Sovereign", "Exquisite", "Vanguard", "Apex", "Primordial", "Mythic"];
+      const types = ["Token", "Coin", "Ingot", "Key", "Ring", "Compass", "Goblet", "Seal", "Chain", "Medallion", "Flask", "Crown", "Amulet", "Relic", "Chalice", "Bar", "Chest"];
+      const ranks = ["uncommon", "common", "rare", "legendary", "mythic"];
+      
+      // Compiles EXACTLY 250 unique registry definitions (50 custom rewards per 5 rank tiers)
+      let index = 1;
+      ranks.forEach(rk => {
+        for (let i = 1; i <= 50; i++) {
+          const pfx = prefixes[(index + i) % prefixes.length];
+          const typ = types[(index * i) % types.length];
+          this.rewardsDatabase.push({
+            id: `${rk.substring(0,3).toUpperCase()}-${1000 + i}`,
+            name: `[#${1000 + index}] ${pfx} ${typ}`,
+            rank: rk,
+            description: `An explicit custom collectible asset registry generated within the luxury ${rk.toUpperCase()} tier parameters.`
+          });
+          index++;
+        }
+      });
+    },
+    resizeCanvas() {
+      const container = document.querySelector('.vault-stage-backdrop');
+      if (container && this.canvas) { this.canvas.width = container.clientWidth; this.canvas.height = container.clientHeight; }
+    },
+    handleTap() {}, reset() {} // Executions routes linked downstream via drop-in components
+  };
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", () => luxuryEngineV3.init()); } else { luxuryEngineV3.init(); }
+</script>
+
+<style>
+  /* Premium Hardware-Accelerated Impact Shake & Disintegration Keyframes */
+  .luxury-v3-shake {
+    animation: vaultImpactShake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .luxury-v3-burst {
+    animation: vaultVanishBurst 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+
+  @keyframes vaultImpactShake {
+    10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-0.5deg); }
+    20%, 80% { transform: translate3d(3px, 0, 0) rotate(1deg); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-1.5deg); }
+    40%, 60% { transform: translate3d(4px, 0, 0) rotate(1.5deg); }
+  }
+
+  @keyframes vaultVanishBurst {
+    0% { transform: scale(1); opacity: 1; filter: brightness(2.5); }
+    40% { transform: scale(1.12); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; visibility: hidden; }
+  }
+</style>
+
+<script>
+  // Programmatically bind the click handler directly to your initialized luxuryEngineV3 module
+  luxuryEngineV3.handleTap = function() {
+    if (this.isOpened) return;
+    
+    const box = document.getElementById("surprise-box-v3");
+    if (!box) return;
+    
+    this.clicksLeft--;
+    
+    if (this.clicksLeft > 0) {
+      // Trigger instant mechanical recoil animation
+      box.classList.remove("luxury-v3-shake");
+      void box.offsetWidth; // Force a synchronous layout layout reflow
+      box.classList.add("luxury-v3-shake");
+      
+      document.getElementById("counter-text-v3").innerText = `Seals Broken: ${10 - this.clicksLeft}/10`;
+    } else {
+      // Execute final structural release phase
+      this.isOpened = true;
+      box.classList.remove("luxury-v3-shake");
+      box.classList.add("luxury-v3-burst");
+      document.getElementById("counter-text-v3").style.display = "none";
+      
+      // Pull a random asset selection out of your custom 250 variation database matrix
+      const luckyDraw = this.rewardsDatabase[Math.floor(Math.random() * this.rewardsDatabase.length)];
+      
+      // Build dynamic HTML layout display blocks mapping tags smoothly
+      const badgeHTML = `<span class="rank-badge rank-${luckyDraw.rank}">${luckyDraw.rank} Tier</span><br>`;
+      
+      // Update DOM interface elements views with extracted product definitions
+      document.getElementById("game-title-v3").innerText = "✨ EXTRACTED ✨";
+      document.getElementById("game-subtitle-v3").innerHTML = `
+        ${badgeHTML}
+        <span style="color:#ffffff; font-weight:800; font-size:1.1rem; display:block; margin-bottom:6px;">${luckyDraw.name}</span>
+        <span style="color:#777777; font-size:0.8rem; display:block; line-height:1.4; max-width:280px; margin:0 auto;">${luckyDraw.description}</span>
+      `;
+      
+      // Pipe executions paths directly into special effects particle engines handles if ready
+      if (typeof this.initGoldConfetti === "function") {
+        this.initGoldConfetti();
+      }
+      
+      const resetBtn = document.getElementById("reset-btn-v3");
+      if (resetBtn) resetBtn.style.display = "inline-block";
+    }
+  };
+</script>
+
+<script>
+  // Attach multi-tier celebration particles directly to your engine instance
+  luxuryEngineV3.initGoldConfetti = function() {
+    this.confettiArray = [];
+    
+    // Luxury metallic color matrices (Gold hues, platinum accents, carbon darks)
+    const goldShades = ["#bf953f", "#fcf6ba", "#b38728", "#fbf5b7", "#aa771c", "#ffffff", "#1a1a1a"];
+    
+    // Generate 90 physics-bound structural flakes radiating from the vault core center
+    for (let i = 0; i < 90; i++) {
+      this.confettiArray.push({
+        x: this.canvas.width / 2,
+        y: this.canvas.height - 110,
+        size: Math.random() * 5 + 4,
+        color: goldShades[Math.floor(Math.random() * goldShades.length)],
+        speedX: (Math.random() - 0.5) * 14,
+        speedY: -Math.random() * 12 - 6,
+        gravity: 0.35,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 12
+      });
+    }
+    this.animateConfetti();
+  };
+
+  // High performance hardware frame calculation loops execution map
+  luxuryEngineV3.animateConfetti = function() {
+    if (!this.isOpened) return;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    
+    let activeConfetti = false;
+    
+    this.confettiArray.forEach(p => {
+      // Advance coordinates using baseline physics delta properties
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.speedY += p.gravity;
+      p.rotation += p.rotationSpeed;
+      
+      if (p.y < this.canvas.height) {
+        activeConfetti = true;
+      }
+      
+      this.ctx.save();
+      this.ctx.translate(p.x, p.y);
+      this.ctx.rotate((p.rotation * Math.PI) / 180);
+      this.ctx.fillStyle = p.color;
+      
+      // Render vectors with clean crisp onyx stroke lines outlines borders
+      this.ctx.strokeStyle = "#000000";
+      this.ctx.lineWidth = 1;
+      this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      this.ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      this.ctx.restore();
+    });
+    
+    // Continuously recurse loop handles until canvas objects clear out completely
+    if (activeConfetti) {
+      requestAnimationFrame(() => this.animateConfetti());
+    } else {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+  };
+</script>
+
+<script>
+  // Attach the final reset state machine to your active luxuryEngineV3 profile
+  luxuryEngineV3.reset = function() {
+    this.clicksLeft = this.maxTaps;
+    this.isOpened = false;
+    
+    // Wipe clean any active or lingering canvas frame drawings
+    if (this.ctx) {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+    
+    const box = document.getElementById("surprise-box-v3");
+    if (box) {
+      // Safely strip away interaction tracking classes from step 2
+      box.classList.remove("luxury-v3-burst", "luxury-v3-shake");
+      // Force an inline style clearing to make the object block visible again
+      box.style.visibility = "visible";
+      box.style.display = "block";
+    }
+    
+    // Revert interface copy text smoothly to the factory base states
+    document.getElementById("game-title-v3").innerText = "👑 Vault Matrix v3";
+    document.getElementById("game-subtitle-v3").innerText = "Breach security plates to extract custom items";
+    
+    const counterText = document.getElementById("counter-text-v3");
+    if (counterText) {
+      counterText.innerText = "Seals Broken: 0/10";
+      counterText.style.display = "inline-block";
+    }
+    
+    const resetBtn = document.getElementById("reset-btn-v3");
+    if (resetBtn) {
+      resetBtn.style.display = "none";
+    }
+    
+    // Force canvas bounding boxes to synchronize layout footprints
+    this.resizeCanvas();
+  };
+</script>
+
+<div class="vault-utilities-tray">
+  <button class="util-btn" onclick="luxuryEngineV3.toggleModal('odds-modal')">📊 View Drop Odds</button>
+  <button class="util-btn" onclick="luxuryEngineV3.toggleModal('collection-modal')">🎒 My Collection (<span id="collection-count">0</span>)</button>
+</div>
+
+<div id="odds-modal" class="vault-modal-overlay" onclick="luxuryEngineV3.handleModalClick(event, 'odds-modal')">
+  <div class="vault-modal-content">
+    <div class="modal-header">
+      <h3>📊 Security Encryption Odds</h3>
+      <span class="close-modal" onclick="luxuryEngineV3.toggleModal('odds-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      
+      <div class="modal-section-title">✨ EXTRACTION CHANCE BY ITEM RANK ✨</div>
+      <p class="modal-section-subtitle">Ranks listed below from lowest tier to highest premium value tier:</p>
+
+      <div class="odds-row">
+        <span class="rank-title-label rank-label-uncommon">🤎 UNCOMMON RANK</span>
+        <span class="odds-percentage">35% Drop Rate</span>
+      </div>
+      <p class="odds-desc">Entry-level luxury keepsakes and baseline utility asset patterns.</p>
+      <div class="odds-divider"></div>
+
+      <div class="odds-row">
+        <span class="rank-title-label rank-label-common">🤍 COMMON RANK</span>
+        <span class="odds-percentage">25% Drop Rate</span>
+      </div>
+      <p class="odds-desc">Standard refined luxury assets and polished currency frameworks.</p>
+      <div class="odds-divider"></div>
+
+      <div class="odds-row">
+        <span class="rank-title-label rank-label-rare">💙 RARE RANK</span>
+        <span class="odds-percentage">20% Drop Rate</span>
+      </div>
+      <p class="odds-desc">Mastercrafted volcanic items infused with thick obsidian properties.</p>
+      <div class="odds-divider"></div>
+
+      <div class="odds-row">
+        <span class="rank-title-label rank-label-legendary">💛 LEGENDARY RANK</span>
+        <span class="odds-percentage">15% Drop Rate</span>
+      </div>
+      <p class="odds-desc">Pinnacle collector items wrought in liquid platinum frames.</p>
+      <div class="odds-divider"></div>
+
+      <div class="odds-row">
+        <span class="rank-title-label rank-label-mythic">❤️ MYTHIC RANK</span>
+        <span class="odds-percentage">5% Drop Rate</span>
+      </div>
+      <p class="odds-desc">Ultra-rare cosmic treasures glowing with infinite celestial anomalies.</p>
+    </div>
+  </div>
+</div>
+
+<div id="collection-modal" class="vault-modal-overlay" onclick="luxuryEngineV3.handleModalClick(event, 'collection-modal')">
+  <div class="vault-modal-content">
+    <div class="modal-header">
+      <h3>🎒 Extracted Archive Ledger</h3>
+      <span class="close-modal" onclick="luxuryEngineV3.toggleModal('collection-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p id="empty-collection-msg" style="color: #555; text-align: center; margin: 20px 0; font-size: 0.85rem;">No artifacts extracted in this timeline sequence yet.</p>
+      <div id="collection-grid" class="artifacts-ledger-grid"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Utilities Control Buttons Tray */
+  .vault-utilities-tray {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .vault-utilities-tray .util-btn {
+    background: #000000;
+    color: #888888;
+    border: 1px solid #22180a;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .vault-utilities-tray .util-btn:hover {
+    color: #fcf6ba;
+    border-color: #bf953f;
+    background: #050505;
+  }
+
+  /* Modal Window System Framework Layouts */
+  .vault-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+  }
+  .vault-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .vault-modal-content {
+    background: #000000;
+    border: 2px solid #bf953f;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.95);
+    overflow: hidden;
+    transform: translateY(15px);
+    transition: transform 0.2s ease-in-out;
+  }
+  .vault-modal-overlay.active .vault-modal-content {
+    transform: translateY(0);
+  }
+  .modal-header {
+    background: #050505;
+    padding: 12px 16px;
+    border-bottom: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h3 {
+    margin: 0; font-family: 'Cinzel', serif; font-size: 0.95rem; color: #fcf6ba; letter-spacing: 1px;
+  }
+  .close-modal {
+    color: #555; font-size: 1.4rem; cursor: pointer; transition: color 0.2s; line-height: 1;
+  }
+  .close-modal:hover { color: #fcf6ba; }
+  .modal-body { padding: 16px; max-height: 320px; overflow-y: auto; }
+
+  /* High-Contrast Section Header Layout Titles */
+  .modal-section-title {
+    color: #fcf6ba;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .modal-section-subtitle {
+    color: #666666;
+    font-size: 0.7rem;
+    margin: 0 0 15px 0;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* Explicit Bold Labels for the 5 Rank Names */
+  .rank-title-label {
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+  .rank-label-uncommon { color: #cd7f32; }
+  .rank-label-common { color: #b5b5b5; }
+  .rank-label-rare { color: #3b82f6; }
+  .rank-label-legendary { color: #f59e0b; }
+  .rank-label-mythic { color: #ef4444; }
+
+  /* Drop Probability Specific Profiles */
+  .odds-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .odds-percentage { color: #fbf5b7; font-family: monospace; font-size: 0.85rem; font-weight: 700; }
+  .odds-desc { color: #555; font-size: 0.75rem; margin: 0 0 12px 0; line-height: 1.4; }
+  .odds-divider { height: 1px; background: #111; margin-bottom: 12px; }
+</style>
+
+<script>
+  // Dynamic Modal Visibility Trigger Controls
+  luxuryEngineV3.toggleModal = function(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    
+    if (modal.classList.contains('active')) {
+      modal.classList.remove('active');
+    } else {
+      document.querySelectorAll('.vault-modal-overlay').forEach(m => m.classList.remove('active'));
+      modal.classList.add('active');
+      if (modalId === 'collection-modal' && typeof this.renderCollectionLedger === "function") {
+        this.renderCollectionLedger();
+      }
+    }
+  };
+
+  luxuryEngineV3.handleModalClick = function(event, modalId) {
+    if (event.target.id === modalId) {
+      this.toggleModal(modalId);
+    }
+  };
+</script>
+
+<style>
+  /* 2D Glass-morphic Render Display Panels for Item Icons */
+  .luxury-vault-v3 .texture-showcase-panel {
+    background: radial-gradient(circle, #111111 0%, #000000 100%);
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    width: 75px; height: 75px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.6);
+  }
+  
+  /* Colorized Bevel Outlines customized to complement the 5 Rank Tiers */
+  .luxury-vault-v3 .texture-showcase-panel.tier-uncommon { border-color: #cd7f32; box-shadow: 0 0 10px rgba(205, 127, 50, 0.15); }
+  .luxury-vault-v3 .texture-showcase-panel.tier-common { border-color: #555555; }
+  .luxury-vault-v3 .texture-showcase-panel.tier-rare { border-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.2); }
+  .luxury-vault-v3 .texture-showcase-panel.tier-legendary { border-color: #f59e0b; box-shadow: 0 0 15px rgba(245, 158, 11, 0.25); }
+  .luxury-vault-v3 .texture-showcase-panel.tier-mythic { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+  
+  .luxury-vault-v3 .texture-item-render { font-size: 2.3rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); }
+  
+  /* Small Corner Indicator Stamp */
+  .luxury-vault-v3 .texture-rank-emblem {
+    position: absolute; bottom: -3px; right: -3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 0.65rem; border: 1px solid #000000; font-weight: bold;
+  }
+  .luxury-vault-v3 .emblem-uncommon { background: #cd7f32; color: #000000; }
+  .luxury-vault-v3 .emblem-common { background: #333333; color: #ffffff; }
+  .luxury-vault-v3 .emblem-rare { background: #3b82f6; color: #ffffff; }
+  .luxury-vault-v3 .emblem-legendary { background: #f59e0b; color: #000000; }
+  .luxury-vault-v3 .emblem-mythic { background: #ef4444; color: #ffffff; }
+
+  /* Grid Layout Configuration for Backpack Viewport */
+  .artifacts-ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .ledger-card-slot {
+    background: #050505;
+    border: 1px solid #111111;
+    border-radius: 4px;
+    padding: 6px 2px;
+    text-align: center;
+    cursor: help;
+    transition: transform 0.2s;
+  }
+  .ledger-card-slot:hover { transform: scale(1.05); }
+  .ledger-card-slot.slot-uncommon { border-color: #cd7f32; }
+  .ledger-card-slot.slot-common { border-color: #333333; }
+  .ledger-card-slot.slot-rare { border-color: #3b82f6; }
+  .ledger-card-slot.slot-legendary { border-color: #f59e0b; }
+  .ledger-card-slot.slot-mythic { border-color: #ef4444; box-shadow: 0 0 5px rgba(239, 68, 68, 0.4); }
+  .ledger-icon-frame { font-size: 1.4rem; margin-bottom: 2px; }
+  .ledger-id-lbl { font-family: monospace; font-size: 0.55rem; color: #444444; display: block; }
+</style>
+
+<script>
+  // Instantiate local tracking database log
+  luxuryEngineV3.collectedItems = [];
+
+  // High Fidelity 5-Tier Character Vector Texture Mapping Registry System
+  luxuryEngineV3.getTextureMatrix = function(name, rank) {
+    const itemName = name.toLowerCase();
+    let textureSymbol = "🪙"; // Baseline generic coin item asset fallback match
+    
+    // Evaluate specific item substring naming groups to align visual icons
+    if (itemName.includes("token")) textureSymbol = "🪙";
+    else if (itemName.includes("coin")) textureSymbol = "📀";
+    else if (itemName.includes("ingot")) textureSymbol = "🧱";
+    else if (itemName.includes("key")) textureSymbol = "🔑";
+    else if (itemName.includes("ring")) textureSymbol = "💍";
+    else if (itemName.includes("compass")) textureSymbol = "🧭";
+    else if (itemName.includes("goblet") || itemName.includes("chalice")) textureSymbol = "🏆";
+    else if (itemName.includes("seal") || itemName.includes("sigil")) textureSymbol = "🔱";
+    else if (itemName.includes("chain")) textureSymbol = "⛓️";
+    else if (itemName.includes("medallion") || itemName.includes("amulet")) textureSymbol = "📿";
+    else if (itemName.includes("flask")) textureSymbol = "🧪";
+    else if (itemName.includes("brooch") || itemName.includes("diadem")) textureSymbol = "💎";
+    else if (itemName.includes("thimble")) textureSymbol = "🛡️";
+    else if (itemName.includes("crown")) textureSymbol = "👑";
+    else if (itemName.includes("sceptre")) textureSymbol = "🪄";
+    else if (itemName.includes("relic") || itemName.includes("artifact")) textureSymbol = "🏺";
+    else if (itemName.includes("chronometer")) textureSymbol = "⏳";
+    else if (itemName.includes("signet")) textureSymbol = "✍️";
+    else if (itemName.includes("bar")) textureSymbol = "💵";
+    else if (itemName.includes("chest")) textureSymbol = "🧰";
+    else if (itemName.includes("throne")) textureSymbol = "🪑";
+
+    // Match specialized text character stamps depending on selected rank tier profile
+    let badgeSymbol = "🔹";
+    if (rank === "common") badgeSymbol = "🛡️";
+    else if (rank === "rare") badgeSymbol = "⚡";
+    else if (rank === "legendary") badgeSymbol = "✨";
+    else if (rank === "mythic") badgeSymbol = "🔥";
+    
+    return { item: textureSymbol, rankBadge: badgeSymbol };
+  };
+
+  // Compile collected inventory records safely onto grid layouts slots
+  luxuryEngineV3.renderCollectionLedger = function() {
+    const msg = document.getElementById("empty-collection-msg");
+    const grid = document.getElementById("collection-grid");
+    if (!grid || !msg) return;
+
+    if (this.collectedItems.length === 0) {
+      msg.style.display = "block";
+      grid.style.display = "none";
+      return;
+    }
+
+    msg.style.display = "none";
+    grid.style.display = "grid";
+    grid.innerHTML = ""; 
+
+    this.collectedItems.forEach(item => {
+      const texture = this.getTextureMatrix(item.name, item.rank);
+      const slotClass = `slot-${item.rank}`;
+      
+      const itemSlot = document.createElement("div");
+      itemSlot.className = `ledger-card-slot ${slotClass}`;
+      itemSlot.title = `${item.name}\nTier: ${item.rank.toUpperCase()}\n${item.description}`;
+      itemSlot.innerHTML = `
+        <div class="ledger-icon-frame">${texture.item}</div>
+        <span class="ledger-id-lbl">${item.id}</span>
+      `;
+      grid.appendChild(itemSlot);
+    });
+  };
+
+  // Intercept the base execution path to process random draws matching exact probability matrix boundaries
+  const coreHandleTap = luxuryEngineV3.handleTap;
+  luxuryEngineV3.handleTap = function() {
+    if (this.isOpened) return;
+    
+    // Maintain normal mechanics routing for taps 1-9
+    coreHandleTap.call(this);
+    
+    // Check if the vault just unlocked on the 10th tap
+    if (this.clicksLeft === 0 && this.isOpened) {
+      const subtitleElement = document.getElementById("game-subtitle-v3");
+      if (!subtitleElement) return;
+
+      // 5-Tier Odds Machine Algorithm implementation:
+      // Uncommon: 35% | Common: 25% | Rare: 20% | Legendary: 15% | Mythic: 5%
+      const rolledValue = Math.random() * 100;
+      let targetTier = "uncommon";
+      
+      if (rolledValue <= 5) targetTier = "mythic";
+      else if (rolledValue <= 20) targetTier = "legendary";
+      else if (rolledValue <= 40) targetTier = "rare";
+      else if (rolledValue <= 65) targetTier = "common";
+      else targetTier = "uncommon";
+
+      // Filter rewards array matching chosen tier parameters
+      const filteredPool = this.rewardsDatabase.filter(item => item.rank === targetTier);
+      const luckyDrawItem = filteredPool[Math.floor(Math.random() * filteredPool.length)];
+      
+      if (luckyDrawItem) {
+        // Record unlocked record into backpack tracking log matrix array
+        this.collectedItems.push(luckyDrawItem);
+        
+        // Advance UI ledger balance display counters elements
+        const countBadge = document.getElementById("collection-count");
+        if (countBadge) countBadge.innerText = this.collectedItems.length;
+
+        // Process item visual texture variables mappings assets objects models
+        const texture = this.getTextureMatrix(luckyDrawItem.name, luckyDrawItem.rank);
+        const panelClass = `tier-${luckyDrawItem.rank}`;
+        const emblemClass = `emblem-${luckyDrawItem.rank}`;
+
+        // Construct complete premium layout element blocks
+        const badgeHTML = `<span class="rank-badge rank-${luckyDrawItem.rank}">${luckyDrawItem.rank} Tier</span><br>`;
+        const showcaseHTML = `
+          <div class="texture-showcase-panel ${panelClass}">
+            <div class="texture-item-render">${texture.item}</div>
+            <div class="texture-rank-emblem ${emblemClass}">${texture.rankBadge}</div>
+          </div>
+        `;
+        
+        // Push layout updates to view screen layout panels safely
+        document.getElementById("game-title-v3").innerText = "✨ EXTRACTED ✨";
+        subtitleElement.innerHTML = `
+          ${showcaseHTML}
+          ${badgeHTML}
+          <span style="color:#ffffff; font-weight:800; font-size:1.1rem; display:block; margin-bottom:6px;">${luckyDrawItem.name}</span>
+          <span style="color:#777777; font-size:0.8rem; display:block; line-height:1.4; max-width:280px; margin:0 auto;">${luckyDrawItem.description}</span>
+        `;
+      }
+    }
+  };
+</script>
+
+<style>
+  /* Extra neon flare properties for new high-tier texture items */
+  .luxury-vault-v3 .texture-item-render {
+    animation: textureFloat 3s ease-in-out infinite alternate;
+  }
+  @keyframes textureFloat {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-4px); }
+  }
+</style>
+
+<script>
+  // Re-write the database builder to safely house exactly 350 unique items (70 per rank tier)
+  luxuryEngineV3.buildRewardsDatabase = function() {
+    this.rewardsDatabase = [];
+    
+    // Expanded word banks to generate highly unique item combinations
+    const prefixes = ["Antique", "Royal", "Flawless", "Celestial", "Sovereign", "Exquisite", "Vanguard", "Apex", "Primordial", "Mythic", "Corrupted", "Forged", "Prismatic", "Glacial", "Volcanic", "Shadow", "Radiant", "Ancient", "Cybernetic", "Quantum"];
+    const types = ["Token", "Coin", "Ingot", "Key", "Ring", "Compass", "Goblet", "Seal", "Chain", "Medallion", "Flask", "Crown", "Sceptre", "Amulet", "Relic", "Artifact", "Diadem", "Chalice", "Chronometer", "Signet", "Bar", "Chest", "Throne", "Sigil", "Sword", "Shield", "Orb", "Scroll", "Hourglass", "Card"];
+    const ranks = ["uncommon", "common", "rare", "legendary", "mythic"];
+    
+    let index = 1;
+    ranks.forEach(rk => {
+      // Loop run precisely 70 times per rank tier context (70 x 5 = 350 total items)
+      for (let i = 1; i <= 70; i++) {
+        const pfx = prefixes[(index + i) % prefixes.length];
+        const typ = types[(index * i) % types.length];
+        this.rewardsDatabase.push({
+          id: `${rk.substring(0,3).toUpperCase()}-${1000 + i}`,
+          name: `[#${1000 + index}] ${pfx} ${typ}`,
+          rank: rk,
+          description: `An explicit luxury collectible asset registered securely inside your expanding ${rk.toUpperCase()} inventory parameters.`
+        });
+        index++;
+      }
+    });
+  };
+
+  // Re-run the generation script instantly so the running game memory updates to 350 items
+  luxuryEngineV3.buildRewardsDatabase();
+
+  // Expanded Texture Mapping Matrix including your 100 new items categories
+  luxuryEngineV3.getTextureMatrix = function(name, rank) {
+    const itemName = name.toLowerCase();
+    let textureSymbol = "🪙"; // Baseline fallback item icon
+    
+    // Core item keyword check tree
+    if (itemName.includes("token")) textureSymbol = "🪙";
+    else if (itemName.includes("coin")) textureSymbol = "📀";
+    else if (itemName.includes("ingot")) textureSymbol = "🧱";
+    else if (itemName.includes("key")) textureSymbol = "🔑";
+    else if (itemName.includes("ring")) textureSymbol = "💍";
+    else if (itemName.includes("compass")) textureSymbol = "🧭";
+    else if (itemName.includes("goblet") || itemName.includes("chalice")) textureSymbol = "🏆";
+    else if (itemName.includes("seal") || itemName.includes("sigil")) textureSymbol = "🔱";
+    else if (itemName.includes("chain")) textureSymbol = "⛓️";
+    else if (itemName.includes("medallion") || itemName.includes("amulet")) textureSymbol = "📿";
+    else if (itemName.includes("flask")) textureSymbol = "🧪";
+    else if (itemName.includes("brooch") || itemName.includes("diadem")) textureSymbol = "💎";
+    else if (itemName.includes("thimble")) textureSymbol = "🧵";
+    else if (itemName.includes("crown")) textureSymbol = "👑";
+    else if (itemName.includes("sceptre")) textureSymbol = "🪄";
+    else if (itemName.includes("relic") || itemName.includes("artifact")) textureSymbol = "🏺";
+    else if (itemName.includes("chronometer") || itemName.includes("hourglass")) textureSymbol = "⏳";
+    else if (itemName.includes("signet")) textureSymbol = "✍️";
+    else if (itemName.includes("bar")) textureSymbol = "💵";
+    else if (itemName.includes("chest")) textureSymbol = "🧰";
+    else if (itemName.includes("throne")) textureSymbol = "🪑";
+    
+    // NEW TEXTURE PAIRINGS ADDED HERE:
+    else if (itemName.includes("sword")) textureSymbol = "⚔️";
+    else if (itemName.includes("shield")) textureSymbol = "🛡️";
+    else if (itemName.includes("orb")) textureSymbol = "🔮";
+    else if (itemName.includes("scroll")) textureSymbol = "📜";
+    else if (itemName.includes("card")) textureSymbol = "🃏";
+
+    // Set specialized stamp indicator icons depending on rank tier
+    let badgeSymbol = "🔹";
+    if (rank === "common") badgeSymbol = "🛡️";
+    else if (rank === "rare") badgeSymbol = "⚡";
+    else if (rank === "legendary") badgeSymbol = "✨";
+    else if (rank === "mythic") badgeSymbol = "🔥";
+    
+    return { item: textureSymbol, rankBadge: badgeSymbol };
+  };
+</script>
+
+<style>
+  /* Premium micro-animations for extracted visual items textures */
+  .luxury-vault-v3 .texture-item-render {
+    animation: luxuryItemFloat 3s ease-in-out infinite alternate;
+  }
+  @keyframes luxuryItemFloat {
+    0% { transform: translateY(0px) rotate(-1deg); }
+    100% { transform: translateY(-3px) rotate(1deg); }
+  }
+</style>
+
+<script>
+  // Programmatically strip out any residual forge tracking elements if previously loaded
+  (function cleanForgeRemnants() {
+    const brokenBtn = document.getElementById("forge-trigger-btn");
+    if (brokenBtn) brokenBtn.remove();
+    const brokenModal = document.getElementById("forge-modal");
+    if (brokenModal) brokenModal.remove();
+  })();
+
+  // Overwrite database engine to build 400 total items (Mythics capped for high protection)
+  luxuryEngineV3.buildRewardsDatabase = function() {
+    this.rewardsDatabase = [];
+    
+    // Maximized item naming matrices properties arrays
+    const prefixes = ["Antique", "Royal", "Flawless", "Celestial", "Sovereign", "Exquisite", "Vanguard", "Apex", "Primordial", "Mythic", "Corrupted", "Forged", "Prismatic", "Glacial", "Volcanic", "Shadow", "Radiant", "Ancient", "Cybernetic", "Quantum", "Nebula", "Abyssal", "Astral", "Aether", "Dread", "Solar", "Lunar", "Stellar", "Titanium", "Eldritch"];
+    const types = ["Token", "Coin", "Ingot", "Key", "Ring", "Compass", "Goblet", "Seal", "Chain", "Medallion", "Flask", "Crown", "Sceptre", "Amulet", "Relic", "Artifact", "Diadem", "Chalice", "Chronometer", "Signet", "Bar", "Chest", "Throne", "Sigil", "Sword", "Shield", "Orb", "Scroll", "Hourglass", "Card", "Tome", "Scythe", "Gauntlet", "Helm", "Mirror"];
+    
+    // Set explicit custom caps per rank tier to keep Mythics rare
+    const tierDistribution = {
+      uncommon: 100, // +50 New variants added
+      common: 100,   // +50 New variants added
+      rare: 100,     // +50 New variants added
+      legendary: 50, // Retained baseline original size
+      mythic: 50     // Strictly protected pool caps
+    };
+
+    let index = 1;
+    Object.keys(tierDistribution).forEach(rk => {
+      const targetCap = tierDistribution[rk];
+      
+      for (let i = 1; i <= targetCap; i++) {
+        const pfx = prefixes[(index + i) % prefixes.length];
+        const typ = types[(index * i) % types.length];
+        this.rewardsDatabase.push({
+          id: `${rk.substring(0,3).toUpperCase()}-${1000 + i}`,
+          name: `[#${1000 + index}] ${pfx} ${typ}`,
+          rank: rk,
+          description: `An official item asset recorded cleanly under the 400-Series ${rk.toUpperCase()} tier directory matrix.`
+        });
+        index++;
+      }
+    });
+  };
+
+  // Force the running script engine to re-compile to 400 items safely
+  luxuryEngineV3.buildRewardsDatabase();
+
+  // Inject additional custom textures matching expansion naming variables groups
+  const baseTextureMatrix = luxuryEngineV3.getTextureMatrix;
+  luxuryEngineV3.getTextureMatrix = function(name, rank) {
+    const match = baseTextureMatrix.call(this, name, rank);
+    const itemName = name.toLowerCase();
+    
+    if (itemName.includes("tome")) match.item = "📖";
+    else if (itemName.includes("scythe")) match.item = "⚔️";
+    else if (itemName.includes("gauntlet")) match.item = "🥊";
+    else if (itemName.includes("helm")) match.item = "🪖";
+    else if (itemName.includes("mirror")) match.item = "🪞";
+    
+    return match;
+  };
+</script>
+
+<script>
+  // Global reference variable for safe multi-channel audio synthesis management
+  luxuryEngineV3.audioCtx = null;
+
+  // Initialize browser Web Audio Context cleanly upon active user interaction safeties
+  luxuryEngineV3.initAudioContext = function() {
+    if (!this.audioCtx) {
+      // Create native web browser sound engine mapping hooks
+      this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    // Safeguard to resume audio context if browser enforces auto-play privacy blocks
+    if (this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume();
+    }
+  };
+
+  // 1. Tactile Tap Feedback Sound (Short crisp high-frequency chime snap)
+  luxuryEngineV3.playTapClickSound = function() {
+    this.initAudioContext();
+    const ctx = this.audioCtx;
+    if (!ctx) return;
+
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(800, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.04);
+    
+    gainNode.gain.setValueAtTime(0.08, ctx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+    
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    
+    osc.start();
+    osc.stop(ctx.currentTime + 0.04);
+  };
+
+  // 2. Central Unlock Unboxing Audio Router (Plays custom tone configurations per rank tier)
+  luxuryEngineV3.playExtractionChime = function(rank) {
+    this.initAudioContext();
+    const ctx = this.audioCtx;
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // A. Base mechanical pneumatic release sound effect layers
+    const releaseOsc = ctx.createOscillator();
+    const releaseGain = ctx.createGain();
+    releaseOsc.type = 'sawtooth';
+    releaseOsc.frequency.setValueAtTime(60, now);
+    releaseOsc.frequency.linearRampToValueAtTime(30, now + 0.3);
+    releaseGain.gain.setValueAtTime(0.12, now);
+    releaseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    releaseOsc.connect(releaseGain);
+    releaseGain.connect(ctx.destination);
+    releaseOsc.start();
+    releaseOsc.stop(now + 0.3);
+
+    // B. Rank Specific Premium Audio Chord Framework Synthesizer Pipelines
+    switch(rank) {
+      case 'uncommon':
+      case 'common':
+        // Standard high-register bell tones resonance
+        this.synthBellTone(659.25, 0.1, 0.4); // E5 Note
+        setTimeout(() => this.synthBellTone(783.99, 0.1, 0.5), 100); // G5 Note
+        break;
+
+      case 'rare':
+        // Dual ascending sapphire chord sweep
+        this.synthBellTone(523.25, 0.12, 0.6); // C5 Note
+        setTimeout(() => this.synthBellTone(659.25, 0.12, 0.6), 120); // E5 Note
+        setTimeout(() => this.synthBellTone(987.77, 0.15, 0.8), 240); // B5 Note
+        break;
+
+      case 'legendary':
+        // Epic arpeggiated golden chord flourish cascade
+        const notesLegendary = [440.00, 554.37, 659.25, 880.00, 1108.73]; // A Major Arpeggio
+        notesLegendary.forEach((freq, i) => {
+          setTimeout(() => {
+            this.synthBellTone(freq, 0.15, 1.0, 'sawtooth');
+            // Doubled layering frequency oscillator voice for extra physical density presence
+            this.synthBellTone(freq * 1.005, 0.05, 0.8, 'sine');
+          }, i * 90);
+        });
+        break;
+
+      case 'mythic':
+        // Deep cosmic vibrational cinematic swell with long ethereal delay trails
+        const notesMythic = [261.63, 392.00, 493.88, 587.33, 783.99, 987.77]; // Cmaj7/9 Wide Chord
+        notesMythic.forEach((freq, i) => {
+          setTimeout(() => {
+            // Low fundamental hum voices
+            this.synthBellTone(freq / 2, 0.18, 1.8, 'sine');
+            // High shimmering harmonic frequency crystals
+            this.synthBellTone(freq, 0.12, 1.5, 'triangle');
+            this.synthBellTone(freq * 2, 0.06, 2.0, 'sine');
+          }, i * 60);
+        });
+        break;
+    }
+  };
+
+  // Core underlying frequency wave generator processing node hook
+  luxuryEngineV3.synthBellTone = function(freq, volume, duration, type = 'triangle') {
+    const ctx = this.audioCtx;
+    if (!ctx) return;
+
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    
+    // Slight detune vibrato effect styling to build physical texture depth properties
+    if (type === 'sawtooth' || type === 'triangle') {
+      osc.frequency.linearRampToValueAtTime(freq * 0.995, ctx.currentTime + duration);
+    }
+
+    gainNode.gain.setValueAtTime(volume, ctx.currentTime);
+    // Smoothly exponential ramp volume curve levels downward to emulate real metal decay signatures
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  };
+
+  // Intercept your existing tap action engine loops hooks to route real-time audio playback requests
+  const parentTapAction = luxuryEngineV3.handleTap;
+  luxuryEngineV3.handleTap = function() {
+    if (this.isOpened) return;
+    
+    // Play quick tap audio chimes instantly upon interaction click trigger fires
+    this.playTapClickSound();
+    
+    // Process core mechanical calculations blocks mapping data values arrays positions
+    parentTapAction.call(this);
+    
+    // Check if the vault just cracked unlocked inside the logic handler loop sequence
+    if (this.clicksLeft === 0 && this.isOpened) {
+      // Find what item was recently pushed onto your active collection tracking matrix bag log
+      if (this.collectedItems.length > 0) {
+        const structuralPrizeMatch = this.collectedItems[this.collectedItems.length - 1];
+        if (structuralPrizeMatch && structuralPrizeMatch.rank) {
+          // Play specialized audio chimes signature matching drawing tier
+          this.playExtractionChime(structuralPrizeMatch.rank);
+        }
+      }
+    }
+  };
+</script>
+
+<script>
+  // Global reference key identity for your browser storage entry
+  luxuryEngineV3.storageKey = "luxury_vault_v3_collection";
+
+  // 1. Core Save Sequence: Records active data profiles directly to the browser memory bank
+  luxuryEngineV3.saveCollectionToStorage = function() {
+    try {
+      if (Array.isArray(this.collectedItems)) {
+        // Strip out complex DOM handles if any, saving only the raw reward metadata parameters
+        const compressedData = this.collectedItems.map(item => ({
+          id: item.id,
+          name: item.name,
+          rank: item.rank,
+          description: item.description
+        }));
+        
+        // Serialize the tracking array object into a safe string registry value entry
+        localStorage.setItem(this.storageKey, JSON.stringify(compressedData));
+      }
+    } catch (error) {
+      console.warn("Storage pipeline interrupted: LocalStorage write permission denied.", error);
+    }
+  };
+
+  // 2. Core Load Sequence: Extracts, parses, and rebuilds array data lists on visit
+  luxuryEngineV3.loadCollectionFromStorage = function() {
+    try {
+      const storedRaw = localStorage.getItem(this.storageKey);
+      if (storedRaw) {
+        const parsedCollection = JSON.parse(storedRaw);
+        
+        if (Array.isArray(parsedCollection)) {
+          // Re-populate the system's live memory tracking array list
+          this.collectedItems = parsedCollection;
+          
+          // Instantly advance the badge control counts displayed on your utility tray button bars
+          const countBadge = document.getElementById("collection-count");
+          if (countBadge) {
+            countBadge.innerText = this.collectedItems.length;
+          }
+          
+          // Automatically pipe entries into your bag layout views if already mapped out online
+          if (typeof this.renderCollectionLedger === "function") {
+            this.renderCollectionLedger();
+          }
+        }
+      }
+    } catch (error) {
+      console.warn("Storage pipeline interrupted: Unable to parse backup save profile values.", error);
+    }
+  };
+
+  // Intercept your unboxing event flow to capture prize drops exactly as they occur
+  const baselinePostTapHook = luxuryEngineV3.handleTap;
+  luxuryEngineV3.handleTap = function() {
+    // Fire all original mechanical shake configurations and item generation algorithms
+    baselinePostTapHook.call(this);
+    
+    // Check if the vault broke open and appended an entry during this specific cycle pass
+    if (this.clicksLeft === 0 && this.isOpened) {
+      // Trigger a silent save task update behind the scenes
+      this.saveCollectionToStorage();
+    }
+  };
+
+  // Intercept your reset button loop as well to secure any state changes safely across transactions
+  const baselineResetHook = luxuryEngineV3.reset;
+  luxuryEngineV3.reset = function() {
+    baselineResetHook.call(this);
+    // Double check that your memory states match browser tracking properties profiles logs
+    this.saveCollectionToStorage();
+  };
+
+  // Deploy an automated structural initialization check routine loop to run on runtime load
+  (function initializeLocalStorageSync() {
+    if (typeof luxuryEngineV3.collectedItems !== "undefined") {
+      // Execute save state restoration immediately upon detection safeties
+      luxuryEngineV3.loadCollectionFromStorage();
+    } else {
+      // Re-queue execution thread safely if engine parameters are still building out
+      setTimeout(initializeLocalStorageSync, 50);
+    }
+  })();
+</script>
+
+<style>
+  /* Base structural setup for the ambient layout bloom wrapper */
+  .luxury-vault-v3 {
+    transition: box-shadow 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s ease;
+  }
+
+  /* Rarity Aura Color Maps - Injected behind the double gold border chassis */
+  .aura-uncommon {
+    box-shadow: 0 0 35px rgba(205, 127, 50, 0.45), 0 0 70px rgba(205, 127, 50, 0.2);
+  }
+  
+  .aura-common {
+    box-shadow: 0 0 35px rgba(181, 181, 181, 0.4), 0 0 70px rgba(181, 181, 181, 0.15);
+  }
+  
+  .aura-rare {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.55), 0 0 80px rgba(59, 130, 246, 0.25);
+  }
+  
+  .aura-legendary {
+    box-shadow: 0 0 45px rgba(245, 158, 11, 0.65), 0 0 90px rgba(245, 158, 11, 0.35);
+  }
+  
+  /* Mythic Rank uses a custom looping pulse keyframe for extra impact */
+  .aura-mythic {
+    animation: pulseMythicAura 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseMythicAura {
+    0% {
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.5), 0 0 70px rgba(239, 68, 68, 0.25);
+    }
+    100% {
+      box-shadow: 0 0 55px rgba(239, 68, 68, 0.85), 0 0 110px rgba(239, 68, 68, 0.45);
+    }
+  }
+</style>
+
+<script>
+  // Cleanly inject the aura handling routine directly into the unboxing execution logic
+  (function integrateAuraEngine() {
+    // Reference your active core module profile safeties
+    if (typeof luxuryEngineV3 !== "undefined") {
+      
+      // Intercept the tap handle step to seamlessly apply background glow values
+      const baseAuraTap = luxuryEngineV3.handleTap;
+      luxuryEngineV3.handleTap = function() {
+        if (this.isOpened) return;
+        
+        // Fire original mechanics, probability rolls, and item text assemblies
+        baseAuraTap.call(this);
+        
+        // Evaluate if the vault just unlocked on this specific interaction pass
+        if (this.clicksLeft === 0 && this.isOpened) {
+          const mainChassis = document.querySelector(".luxury-vault-v3");
+          if (!mainChassis) return;
+
+          // Find the last item that was successfully added to your player inventory array log
+          if (this.collectedItems.length > 0) {
+            const currentDroppedItem = this.collectedItems[this.collectedItems.length - 1];
+            
+            if (currentDroppedItem && currentDroppedItem.rank) {
+              // Strip away any residual tracking classes first
+              mainChassis.classList.remove("aura-uncommon", "aura-common", "aura-rare", "aura-legendary", "aura-mythic");
+              
+              // Apply the new colorized aura layout profile to match the drop's rarity tier
+              mainChassis.classList.add(`aura-${currentDroppedItem.rank}`);
+            }
+          }
+        }
+      };
+
+      // Intercept the factory layout reset handler loop to wipe away glows cleanly when cycling rounds
+      const baseAuraReset = luxuryEngineV3.reset;
+      luxuryEngineV3.reset = function() {
+        // Execute clean base states configuration resets
+        baseAuraReset.call(this);
+        
+        const mainChassis = document.querySelector(".luxury-vault-v3");
+        if (mainChassis) {
+          // Remove background halos cleanly so the chamber reverts back to onyx dark mode profiles
+          mainChassis.classList.remove("aura-uncommon", "aura-common", "aura-rare", "aura-legendary", "aura-mythic");
+        }
+      };
+
+    } else {
+      // Re-queue loading check block after 50ms if variables are still loading in memory
+      setTimeout(integrateAuraEngine, 50);
+    }
+  })();
+</script>
+
+<style>
+  /* High-frequency overload vibration animation */
+  .luxury-v3-overload-sizzle {
+    animation: coreOverloadVibrate 0.8s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Rapid pulsing flash indicators for the safe box */
+  .luxury-v3-overload-sizzle .vault-body-v3 {
+    animation: structuralFlash 0.2s infinite alternate;
+  }
+  .luxury-v3-overload-sizzle .digital-lock-core {
+    animation: irisFlash 0.1s infinite alternate;
+    background: #ef4444 !important;
+    box-shadow: 0 0 15px #ef4444 !important;
+  }
+
+  @keyframes coreOverloadVibrate {
+    0%, 100% { transform: translate(0, 0) scale(1.02); }
+    10% { transform: translate(-2px, 1px) scale(1.03); }
+    20% { transform: translate(2px, -1px) scale(1.02); }
+    30% { transform: translate(-1px, -2px) scale(1.04); }
+    40% { transform: translate(1px, 2px) scale(1.03); }
+    50% { transform: translate(-2px, -1px) scale(1.02); }
+    60% { transform: translate(2px, 1px) scale(1.04); }
+    70% { transform: translate(-1px, 2px) scale(1.03); }
+    80% { transform: translate(1px, -1px) scale(1.02); }
+    90% { transform: translate(-2px, 1px) scale(1.04); }
+  }
+
+  @keyframes structuralFlash {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(2) drop-shadow(0 0 8px #bf953f); }
+  }
+
+  @keyframes irisFlash {
+    0% { filter: saturate(1); }
+    100% { filter: saturate(3) brightness(2); }
+  }
+</style>
+
+<script>
+  (function integrateTensionSizzleEngine() {
+    if (typeof luxuryEngineV3 !== "undefined") {
+      
+      // 1. Play high-tension alarm tones using your existing synth audio engine
+      luxuryEngineV3.playOverloadSizzleAudio = function() {
+        this.initAudioContext();
+        const ctx = this.audioCtx;
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        // Generate a fast series of warning beeps that lead up to the explosion
+        for (let i = 0; i < 4; i++) {
+          const timeOffset = i * 0.18;
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          osc.type = 'sawtooth';
+          // Pitch climbs higher with each beep to increase tension
+          osc.frequency.setValueAtTime(220 + (i * 80), now + timeOffset);
+          
+          gainNode.gain.setValueAtTime(0.08, now + timeOffset);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + timeOffset + 0.12);
+          
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          osc.start(now + timeOffset);
+          osc.stop(now + timeOffset + 0.12);
+        }
+      };
+
+      // 2. Overwrite the tap logic handler to insert the cinematic pre-reveal phase
+      luxuryEngineV3.handleTap = function() {
+        if (this.isOpened) return;
+        
+        const box = document.getElementById("surprise-box-v3");
+        if (!box) return;
+        
+        this.clicksLeft--;
+        
+        // Play rapid clicking feedback sounds on clicks 1 through 9
+        if (typeof this.playTapClickSound === "function") {
+          this.playTapClickSound();
+        }
+        
+        if (this.clicksLeft > 0) {
+          // Standard mechanical shake response for incremental hits
+          box.classList.remove("luxury-v3-shake");
+          void box.offsetWidth; // Force synchronous browser layout reflow
+          box.classList.add("luxury-v3-shake");
+          
+          document.getElementById("counter-text-v3").innerText = `Seals Broken: ${10 - this.clicksLeft}/10`;
+        } else {
+          // Tap 10: Freeze interaction and kick off the pre-reveal sequence
+          this.isOpened = true;
+          box.classList.remove("luxury-v3-shake");
+          box.classList.add("luxury-v3-overload-sizzle"); // Activate vibration and flashing layers
+          document.getElementById("counter-text-v3").style.display = "none";
+          
+          // Fire the audio sizzle alerts sequence
+          this.playOverloadSizzleAudio();
+
+          // Pause the game loop for 800ms to build anticipation
+          setTimeout(() => {
+            // Trigger the blast animation and hide the box
+            box.classList.remove("luxury-v3-overload-sizzle");
+            box.classList.add("luxury-v3-burst");
+            
+            // Randomly select your award from the 400-item table
+            const luckyDraw = this.rewardsDatabase[Math.floor(Math.random() * this.rewardsDatabase.length)];
+            
+            // Assign custom tier styling profiles
+            const badgeHTML = `<span class="rank-badge rank-${luckyDraw.rank}">${luckyDraw.rank} Tier</span><br>`;
+            const texture = this.getTextureMatrix(luckyDraw.name, luckyDraw.rank);
+            const panelClass = `tier-${luckyDraw.rank}`;
+            const emblemClass = `emblem-${luckyDraw.rank}`;
+
+            const showcaseHTML = `
+              <div class="texture-showcase-panel ${panelClass}">
+                <div class="texture-item-render">${texture.item}</div>
+                <div class="texture-rank-emblem ${emblemClass}">${texture.rankBadge}</div>
+              </div>
+            `;
+            
+            // Render the items and description copy text to the card face
+            document.getElementById("game-title-v3").innerText = "✨ EXTRACTED ✨";
+            document.getElementById("game-subtitle-v3").innerHTML = `
+              ${showcaseHTML}
+              ${badgeHTML}
+              <span style="color:#ffffff; font-weight:800; font-size:1.1rem; display:block; margin-bottom:6px;">${luckyDraw.name}</span>
+              <span style="color:#777777; font-size:0.8rem; display:block; line-height:1.4; max-width:280px; margin:0 auto;">${luckyDraw.description}</span>
+            `;
+
+            // Append item data entry securely into your LocalStorage save log
+            this.collectedItems.push(luckyDraw);
+            if (typeof this.saveCollectionToStorage === "function") {
+              this.saveCollectionToStorage();
+            }
+
+            // Sync the user interface badge counters trackers
+            const countBadge = document.getElementById("collection-count");
+            if (countBadge) countBadge.innerText = this.collectedItems.length;
+
+            // Trigger canvas particles explosion and background halo glows
+            if (typeof this.initGoldConfetti === "function") this.initGoldConfetti();
+            
+            const mainChassis = document.querySelector(".luxury-vault-v3");
+            if (mainChassis) mainChassis.classList.add(`aura-${luckyDraw.rank}`);
+
+            const resetBtn = document.getElementById("reset-btn-v3");
+            if (resetBtn) resetBtn.style.display = "inline-block";
+
+          }, 800); // 0.8-second tension delay window
+        }
+      };
+
+    } else {
+      setTimeout(integrateTensionSizzleEngine, 50);
+    }
+  })();
+</script>
+
+<div id="shop-modal" class="vault-modal-overlay" onclick="luxuryEngineV3.handleModalClick(event, 'shop-modal')">
+  <div class="vault-modal-content" style="max-width: 400px;">
+    <div class="modal-header">
+      <div style="text-align: left;">
+        <h3 style="margin: 0; font-family: 'Cinzel', serif; color:#fcf6ba; font-size: 0.95rem;">🌌 Quantum Skin Matrix</h3>
+        
+        <button class="shop-revert-default-btn" onclick="luxuryEngineV3.equipSkinItem('default')">↩️ Reset to Default Box</button>
+      </div>
+      <span class="close-modal" onclick="luxuryEngineV3.toggleModal('shop-modal')">&times;</span>
+    </div>
+    <div class="modal-body" style="padding: 12px;">
+      <div class="modal-section-title" style="color: #fcf6ba; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-align: center; margin-bottom: 10px;">✨ COSMETIC MATRIX SHOP ✨</div>
+      <div class="shop-currency-display">My Balance: <strong id="shop-dust-balance" style="color:#fcf6ba;">0</strong> ✨</div>
+
+      <div id="shop-skin-grid" class="skin-marketplace-grid"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Shop Utilities Styling Formatting */
+  .luxury-vault-v3 .shop-currency-display {
+    background: #050505; border: 1px solid #22180a; padding: 6px 12px;
+    border-radius: 20px; font-family: monospace; font-size: 0.85rem;
+    text-align: center; margin: 5px auto 15px auto; max-width: 160px;
+  }
+  .luxury-vault-v3 .shop-revert-default-btn {
+    background: transparent; border: none; color: #666; font-size: 0.65rem;
+    font-weight: 700; text-transform: uppercase; cursor: pointer; padding: 4px 0 0 0;
+    display: inline-block; text-decoration: underline; transition: color 0.2s;
+  }
+  .luxury-vault-v3 .shop-revert-default-btn:hover { color: #ef4444; }
+  .skin-marketplace-grid {
+    display: grid; grid-template-columns: 1fr; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 4px;
+  }
+  .skin-shop-row {
+    background: #050505; border: 1px solid #111111; border-radius: 6px;
+    padding: 10px; display: flex; justify-content: space-between; align-items: center;
+    transition: border-color 0.2s;
+  }
+  .skin-shop-row:hover { border-color: #333333; }
+  .skin-info-pane { text-align: left; }
+  .skin-info-title { font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 800; color: #ffffff; letter-spacing: 0.5px; }
+  .skin-info-desc { font-size: 0.7rem; color: #555555; margin-top: 2px; line-height: 1.3; }
+  .skin-buy-btn {
+    background: #111111; border: 1px solid #33240f; color: #aaaaaa;
+    padding: 6px 12px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s; min-width: 80px; text-align: center;
+  }
+  .skin-buy-btn:hover { background: #bf953f; color: #000000; border-color: #fcf6ba; }
+  .skin-buy-btn.equipped { background: #bf953f !important; color: #000000 !important; border-color: #fcf6ba !important; cursor: default; }
+</style>
+
+<script>
+  // Instantiate dynamic wallet variables inside core runtime application memory registers
+  luxuryEngineV3.goldDust = 0;
+  luxuryEngineV3.equippedSkin = "default";
+  luxuryEngineV3.unlockedSkins = ["default"];
+
+  // Intercept the unboxing win loop event to reward currency dynamically on step 10
+  const parentEcoTap = luxuryEngineV3.handleTap;
+  luxuryEngineV3.handleTap = function() {
+    if (this.isOpened) return;
+    parentEcoTap.call(this);
+
+    // If the box just opened, calculate a random currency residue stack payout value
+    if (this.clicksLeft === 0 && this.isOpened) {
+      const extractedDustValue = Math.floor(Math.random() * 41) + 10; // Rolls 10✨ to 50✨
+      this.goldDust += extractedDustValue;
+
+      // Inject currency notification safely into your output results view screen
+      const subtitleElement = document.getElementById("game-subtitle-v3");
+      if (subtitleElement) {
+        subtitleElement.innerHTML += `
+          <div style="margin-top:10px; font-family:monospace; color:#fbf5b7; font-size:0.8rem; font-weight:bold;">
+            ✨ +${extractedDustValue} Gold Dust Extracted! ✨
+          </div>
+        `;
+      }
+      if (typeof this.saveCollectionToStorage === "function") this.saveCollectionToStorage();
+    }
+  };
+</script>
+
+<style>
+  /* --- COLLECTION 1: CYBER CIRCUIT SERIES (Neon Mainframes) --- */
+  .skin-cyber_v1-outer { background: linear-gradient(135deg, #00f0ff 0%, #0045ff 100%) !important; }
+  .skin-cyber_v1-inner { border-color: #00f0ff !important; }
+  .skin-cyber_v1-text { background: linear-gradient(to right, #00f0ff, #0045ff) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+  .skin-cyber_v1-lid { background: #0045ff !important; border-color: #00f0ff !important; }
+  .skin-cyber_v1-body { background: #001122 !important; border-color: #00f0ff !important; }
+  .skin-cyber_v1-laser { background: #00f0ff !important; }
+
+  .skin-cyber_v2-outer { background: linear-gradient(135deg, #0045ff 0%, #001133 100%) !important; }
+  .skin-cyber_v2-inner { border-color: #0088ff !important; border-style: dashed !important; }
+  .skin-cyber_v2-text { color: #0088ff !important; text-shadow: 0 0 5px #00f0ff !important; }
+  .skin-cyber_v2-lid { background: #002266 !important; border-color: #0088ff !important; }
+  .skin-cyber_v2-body { background: #000511 !important; border-color: #0088ff !important; }
+  .skin-cyber_v2-laser { background: linear-gradient(90deg, #000, #0088ff, #000) !important; }
+
+  .skin-cyber_v3-outer { background: #001122 !important; border: 2px solid #00f0ff !important; }
+  .skin-cyber_v3-inner { border-color: #0045ff !important; }
+  .skin-cyber_v3-text { color: #ffffff !important; font-family: monospace !important; }
+  .skin-cyber_v3-lid { background: linear-gradient(90deg, #00f0ff, #0045ff) !important; }
+  .skin-cyber_v3-body { background: #000000 !important; border-color: #0045ff !important; }
+  .skin-cyber_v3-laser { background: repeating-linear-gradient(45deg, #000, #000 4px, #00f0ff 4px, #00f0ff 8px) !important; }
+
+  .skin-cyber_v4-outer { background: linear-gradient(45deg, #111, #002244, #111) !important; }
+  .skin-cyber_v4-inner { border-color: #00ffcc !important; }
+  .skin-cyber_v4-text { color: #00ffcc !important; }
+  .skin-cyber_v4-lid { background: #003366 !important; border: 2px solid #00ffcc !important; }
+  .skin-cyber_v4-body { background: #0a0a0a !important; border: 1px solid #00ffcc !important; }
+  .skin-cyber_v4-laser { background: #00ffcc !important; box-shadow: 0 0 8px #00ffcc !important; }
+
+  .skin-cyber_v5-outer { background: radial-gradient(circle, #00f0ff 0%, #000 100%) !important; }
+  .skin-cyber_v5-inner { border: 2px dotted #00f0ff !important; }
+  .skin-cyber_v5-text { animation: pulseCyberText 1s infinite alternate !important; }
+  .skin-cyber_v5-lid { background: #001122 !important; border: 2px solid #00f0ff !important; }
+  .skin-cyber_v5-body { background: radial-gradient(circle, #002244, #000) !important; }
+  .skin-cyber_v5-laser { background: linear-gradient(90deg, #0045ff, #00f0ff, #0045ff) !important; }
+
+  /* --- COLLECTION 2: GLACIAL CORE SERIES (Alpine Icebergs) --- */
+  .skin-glacial_v1-outer { background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%) !important; }
+  .skin-glacial_v1-inner { border-color: #ffffff !important; }
+  .skin-glacial_v1-text { color: #b2ebf2 !important; text-shadow: 0 1px 2px #006064 !important; }
+  .skin-glacial_v1-lid { background: #80deea !important; border-color: #fff !important; }
+  .skin-glacial_v1-body { background: #006064 !important; }
+  .skin-glacial_v1-laser { background: #ffffff !important; }
+
+  .skin-glacial_v2-outer { background: linear-gradient(90deg, #b2ebf2, #ffffff, #b2ebf2) !important; }
+  .skin-glacial_v2-inner { border-color: #4dd0e1 !important; }
+  .skin-glacial_v2-text { color: #00838f !important; }
+  .skin-glacial_v2-lid { background: #ffffff !important; border: 1px solid #4dd0e1 !important; }
+  .skin-glacial_v2-body { background: #e0f7fa !important; border-color: #4dd0e1 !important; }
+  .skin-glacial_v2-laser { background: #4dd0e1 !important; }
+
+  .skin-glacial_v3-outer { background: #e0f7fa !important; border: 3px solid #00acc1!important; }
+  .skin-glacial_v3-inner { border-color: #ffffff !important; }
+  .skin-glacial_v3-text { color: #006064 !important; font-weight: 900 !important; }
+  .skin-glacial_v3-lid { background: linear-gradient(135deg, #00acc1, #006064) !important; }
+  .skin-glacial_v3-body { background: #ffffff !important; border: 2px solid #00acc1 !important; }
+  .skin-glacial_v3-laser { background: linear-gradient(90deg, transparent, #00acc1, transparent) !important; }
+
+  .skin-glacial_v4-outer { background: linear-gradient(135deg, #006064 0%, #001114 100%) !important; }
+  .skin-glacial_v4-inner { border-color: #80deea !important; }
+  .skin-glacial_v4-text { color: #ffffff !important; text-shadow: 0 0 8px #80deea !important; }
+  .skin-glacial_v4-lid { background: #00363a !important; border: 1px solid #80deea !important; }
+  .skin-glacial_v4-body { background: #001114 !important; border: 1px solid #80deea !important; }
+  .skin-glacial_v4-laser { background: #80deea !important; }
+
+  .skin-glacial_v5-outer { background: radial-gradient(circle, #ffffff 0%, #006064 100%) !important; }
+  .skin-glacial_v5-inner { border: 2px dashed #ffffff !important; }
+  .skin-glacial_v5-text { color: #ffffff !important; text-shadow: 0 0 8px #80deea !important; }
+  .skin-glacial_v5-lid { background: #e0f7fa !important; border: 2px solid #ffffff !important; }
+  .skin-glacial_v5-body { background: linear-gradient(135deg, #00363a, #000) !important; }
+  .skin-glacial_v5-laser { background: linear-gradient(90deg, #80deea, #fff, #80deea) !important; }
+
+  @keyframes pulseCyberText { 0% { color: #00f0ff; text-shadow: 0 0 2px #00f0ff; } 100% { color: #ffffff; text-shadow: 0 0 10px #0045ff; } }
+</style>
+
+<script>
+  // Initial register arrays loading Cyber and Glacial elements natively
+  luxuryEngineV3.shopCatalog = [
+    { id: "cyber_v1", class: "cyber_v1", name: "Cyber Trace Lite", price: 100, desc: "Sleek glowing neon cyan tracing accents." },
+    { id: "cyber_v2", class: "cyber_v2", name: "Grid Runner Mk.II", price: 180, desc: "High-tech matrix mesh vector wire chassis." },
+    { id: "cyber_v3", class: "cyber_v3", name: "Laser Overdrive Panel", price: 250, desc: "Reinforced diagnostic data system plates overlay." },
+    { id: "cyber_v4", class: "cyber_v4", name: "Glitch Mainframe Gate", price: 340, desc: "Onyx dark terminal housing with digital safeguards." },
+    { id: "cyber_v5", class: "cyber_v5", name: "Quantum Core Infinite", price: 500, desc: "The ultimate hyper-charged pulsing mainframe cell." },
+    
+    { id: "glacial_v1", class: "glacial_v1", name: "Frosted Frost Rim", price: 100, desc: "Light silver frost crystal border trims." },
+    { id: "glacial_v2", class: "glacial_v2", name: "Ice Fracture Chassis", price: 180, desc: "Cracked white alpine sheet detailing panels." },
+    { id: "glacial_v3", class: "glacial_v3", name: "Blizzard Sub-Zero", price: 260, desc: "Cold environment thermal insulated safety walls." },
+    { id: "glacial_v4", class: "glacial_v4", name: "Permafrost Obelisk", price: 350, desc: "Deep ancient frozen tundra rock columns vault." },
+    { id: "glacial_v5", class: "glacial_v5", name: "Absolute Zero Matrix", price: 550, desc: "Solid unmoving ice crystallization singular node skin." }
+  ];
+</script>
+
+<style>
+  /* --- COLLECTION 3: NEBULA VOID SERIES (Deep Space Cosmic) --- */
+  .skin-nebula_v1-outer { background: linear-gradient(135deg, #da70d6 0%, #8a2be2 100%) !important; }
+  .skin-nebula_v1-inner { border-color: #ea80fc !important; }
+  .skin-nebula_v1-text { background: linear-gradient(to right, #da70d6, #ea80fc) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+  .skin-nebula_v1-lid { background: #8a2be2 !important; border-color: #ea80fc !important; }
+  .skin-nebula_v1-body { background: #4a148c !important; border-color: #ea80fc !important; }
+  .skin-nebula_v1-laser { background: #ea80fc !important; }
+
+  .skin-nebula_v2-outer { background: linear-gradient(90deg, #4a148c, #000, #4a148c) !important; }
+  .skin-nebula_v2-inner { border-color: #ba68c8 !important; }
+  .skin-nebula_v2-text { color: #ba68c8 !important; text-shadow: 0 0 5px #ff00ff !important; }
+  .skin-nebula_v2-lid { background: #310c5e !important; border-color: #ba68c8 !important; }
+  .skin-nebula_v2-body { background: #0f001a !important; border-color: #ba68c8 !important; }
+  .skin-nebula_v2-laser { background: linear-gradient(90deg, transparent, #ba68c8, transparent) !important; }
+
+  .skin-nebula_v3-outer { background: #310c5e !important; border: 2px solid #e040fb !important; }
+  .skin-nebula_v3-inner { border-color: #aa00ff !important; }
+  .skin-nebula_v3-text { color: #e040fb !important; font-family: serif !important; }
+  .skin-nebula_v3-lid { background: linear-gradient(90deg, #aa00ff, #e040fb) !important; }
+  .skin-nebula_v3-body { background: #000000 !important; border-color: #aa00ff !important; }
+  .skin-nebula_v3-laser { background: repeating-linear-gradient(90deg, #000, #000 2px, #e040fb 2px, #e040fb 4px) !important; }
+
+  .skin-nebula_v4-outer { background: linear-gradient(135deg, #000000 0%, #4a148c 100%) !important; }
+  .skin-nebula_v4-inner { border-color: #d500f9 !important; }
+  .skin-nebula_v4-text { color: #ffffff !important; text-shadow: 0 0 6px #d500f9 !important; }
+  .skin-nebula_v4-lid { background: #1a0033 !important; border: 1px solid #d500f9 !important; }
+  .skin-nebula_v4-body { background: #05000a !important; border: 1px solid #d500f9 !important; }
+  .skin-nebula_v4-laser { background: #d500f9 !important; box-shadow: 0 0 8px #d500f9 !important; }
+
+  .skin-nebula_v5-outer { background: radial-gradient(circle, #ff00ff 0%, #1a0033 100%) !important; }
+  .skin-nebula_v5-inner { border: 2px dashed #ff00ff !important; }
+  .skin-nebula_v5-text { animation: pulseNebulaText 1.2s infinite alternate !important; }
+  .skin-nebula_v5-lid { background: #0d001a !important; border: 2px solid #ff00ff !important; }
+  .skin-nebula_v5-body { background: radial-gradient(circle, #4a148c, #000) !important; }
+  .skin-nebula_v5-laser { background: linear-gradient(90deg, #d500f9, #ff00ff, #d500f9) !important; }
+
+  /* --- COLLECTION 4: VOLCANIC FORGE SERIES (Molten Lava) --- */
+  .skin-volcanic_v1-outer { background: linear-gradient(135deg, #ff4500 0%, #8b0000 100%) !important; }
+  .skin-volcanic_v1-inner { border-color: #ff8c00 !important; }
+  .skin-volcanic_v1-text { background: linear-gradient(to right, #ff4500, #ff8c00) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+  .skin-volcanic_v1-lid { background: #8b0000 !important; border-color: #ff8c00 !important; }
+  .skin-volcanic_v1-body { background: #3a0000 !important; border-color: #ff8c00 !important; }
+  .skin-volcanic_v1-laser { background: #ff8c00 !important; }
+
+  .skin-volcanic_v2-outer { background: linear-gradient(90deg, #2a0000, #0a0a0a, #2a0000) !important; }
+  .skin-volcanic_v2-inner { border-color: #ff4500 !important; }
+  .skin-volcanic_v2-text { color: #ff4500 !important; text-shadow: 0 0 4px #ff8c00 !important; }
+  .skin-volcanic_v2-lid { background: #150000 !important; border-color: #ff4500 !important; }
+  .skin-volcanic_v2-body { background: #000000 !important; border-color: #ff4500 !important; }
+  .skin-volcanic_v2-laser { background: linear-gradient(90deg, transparent, #ff4500, transparent) !important; }
+
+  .skin-volcanic_v3-outer { background: #1a0500 !important; border: 2px solid #ff3d00 !important; }
+  .skin-volcanic_v3-inner { border-color: #ff9100 !important; }
+  .skin-volcanic_v3-text { color: #ff9100 !important; font-family: Impact, sans-serif !important; }
+  .skin-volcanic_v3-lid { background: linear-gradient(90deg, #ff3d00, #ff9100) !important; }
+  .skin-volcanic_v3-body { background: #111111 !important; border-color: #ff3d00 !important; }
+  .skin-volcanic_v3-laser { background: repeating-linear-gradient(45deg, #000, #000 4px, #ff3d00 4px, #ff3d00 8px) !important; }
+
+  .skin-volcanic_v4-outer { background: linear-gradient(135deg, #000 0%, #5a0000 100%) !important; }
+  .skin-volcanic_v4-inner { border-color: #ff6d00 !important; }
+  .skin-volcanic_v4-text { color: #ffffff !important; text-shadow: 0 0 8px #ff6d00 !important; }
+  .skin-volcanic_v4-lid { background: #230000 !important; border: 1px solid #ff6d00 !important; }
+  .skin-volcanic_v4-body { background: #050000 !important; border: 1px solid #ff6d00 !important; }
+  .skin-volcanic_v4-laser { background: #ff6d00 !important; }
+
+  .skin-volcanic_v5-outer { background: radial-gradient(circle, #ff4500 0%, #000 100%) !important; }
+  .skin-volcanic_v5-inner { border: 2px dashed #ff4500 !important; }
+  .skin-volcanic_v5-text { animation: pulseVolcanicText 1.2s infinite alternate !important; }
+  .skin-volcanic_v5-lid { background: #1a0000 !important; border: 2px solid #ff4500 !important; }
+  .skin-volcanic_v5-body { background: radial-gradient(circle, #4a0000, #000) !important; }
+  .skin-volcanic_v5-laser { background: linear-gradient(90deg, #ff3d00, #ffea00, #ff3d00) !important; }
+
+  @keyframes pulseNebulaText { 0% { color: #ff00ff; text-shadow: 0 0 3px #ff00ff; } 100% { color: #ffffff; text-shadow: 0 0 15px #ba68c8; } }
+  @keyframes pulseVolcanicText { 0% { color: #ff4500; text-shadow: 0 0 2px #ff4500; } 100% { color: #ffffff; text-shadow: 0 0 16px #ffea00; } }
+</style>
+
+<script>
+  // Safely push the Nebula and Volcanic skin definitions into the live database catalog array memory profile
+  if (Array.isArray(luxuryEngineV3.shopCatalog)) {
+    luxuryEngineV3.shopCatalog.push(
+      { id: "nebula_v1", class: "nebula_v1", name: "Stardust Cloud", price: 120, desc: "Light violet stellar cloud dust patterns." },
+      { id: "nebula_v2", class: "nebula_v2", name: "Astral Horizon", price: 200, desc: "Shifting purple deep-space nebula bounds." },
+      { id: "nebula_v3", class: "nebula_v3", name: "Pulsar Beam Relay", price: 280, desc: "Cosmic energy emission laser fields." },
+      { id: "nebula_v4", class: "nebula_v4", name: "Eldritch Rift Gate", price: 380, desc: "Dark purple event horizon space folds." },
+      { id: "nebula_v5", class: "nebula_v5", name: "Supernova Anchor", price: 600, desc: "Collapsing hyper-dense violet light matrix." },
+      
+      { id: "volcanic_v1", class: "volcanic_v1", name: "Smoldering Grill", price: 120, desc: "Dull orange charcoal cooling plates." },
+      { id: "volcanic_v2", class: "volcanic_v2", name: "Magma Inflow Grid", price: 220, desc: "Fiery active magma vein laser trails." },
+      { id: "volcanic_v3", class: "volcanic_v3", name: "Obsidian Blast Door", price: 300, desc: "Heavy tempered volcanic blast protection shield." },
+      { id: "volcanic_v4", class: "volcanic_v4", name: "Inferno Pressure Core", price: 400, desc: "White hot glowing thermal radiation seal." },
+      { id: "volcanic_v5", class: "volcanic_v5", name: "Tectonic Fracturer", price: 650, desc: "Pure unstable planetary thermal energy skin." }
+    );
+  }
+</script>
+
+<style>
+  /* --- COLLECTION 5: IMPERIAL ROYALTY SERIES (Regal Jade) --- */
+  .skin-royalty_v1-outer { background: linear-gradient(135deg, #00ff88 0%, #00aa50 100%) !important; }
+  .skin-royalty_v1-inner { border-color: #ffffff !important; }
+  .skin-royalty_v1-text { background: linear-gradient(to right, #00ff88, #ffffff) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+  .skin-royalty_v1-lid { background: #00aa50 !important; border-color: #00ff88 !important; }
+  .skin-royalty_v1-body { background: #1b5e20 !important; border-color: #00ff88 !important; }
+  .skin-royalty_v1-laser { background: #ffffff !important; }
+
+  .skin-royalty_v2-outer { background: linear-gradient(90deg, #1b5e20, #000000, #1b5e20) !important; }
+  .skin-royalty_v2-inner { border-color: #00e676 !important; border-style: dotted !important; }
+  .skin-royalty_v2-text { color: #00e676 !important; text-shadow: 0 0 5px #00ff88 !important; }
+  .skin-royalty_v2-lid { background: #0c2b0e !important; border-color: #00e676 !important; }
+  .skin-royalty_v2-body { background: #020a03 !important; border-color: #00e676 !important; }
+  .skin-royalty_v2-laser { background: linear-gradient(90deg, transparent, #00e676, transparent) !important; }
+
+  .skin-royalty_v3-outer { background: #051a07 !important; border: 2px solid #00b0ff !important; }
+  .skin-royalty_v3-inner { border-color: #00e5ff !important; }
+  .skin-royalty_v3-text { color: #00e5ff !important; font-family: 'Georgia', serif !important; }
+  .skin-royalty_v3-lid { background: linear-gradient(90deg, #00b0ff, #00e5ff) !important; }
+  .skin-royalty_v3-body { background: #000000 !important; border-color: #00b0ff !important; }
+  .skin-royalty_v3-laser { background: #00e5ff !important; opacity: 0.7 !important; }
+
+  .skin-royalty_v4-outer { background: linear-gradient(135deg, #000 0%, #004d40 100%) !important; }
+  .skin-royalty_v4-inner { border-color: #1de9b6 !important; }
+  .skin-royalty_v4-text { color: #ffffff !important; text-shadow: 0 0 6px #1de9b6 !important; }
+  .skin-royalty_v4-lid { background: #00251a !important; border: 1px solid #1de9b6 !important; }
+  .skin-royalty_v4-body { background: #000503 !important; border: 1px solid #1de9b6 !important; }
+  .skin-royalty_v4-laser { background: #1de9b6 !important; box-shadow: 0 0 8px #1de9b6 !important; }
+
+  .skin-royalty_v5-outer { background: radial-gradient(circle, #00ff88 0%, #001a0a 100%) !important; }
+  .skin-royalty_v5-inner { border: 2px dashed #00ff88 !important; }
+  .skin-royalty_v5-text { animation: pulseRoyaltyText 1.4s infinite alternate !important; }
+  .skin-royalty_v5-lid { background: #001a0a !important; border: 2px solid #00ff88 !important; }
+  .skin-royalty_v5-body { background: radial-gradient(circle, #004d40, #000) !important; }
+  .skin-royalty_v5-laser { background: linear-gradient(90deg, #00ff88, #ffffff, #00ff88) !important; }
+
+  @keyframes pulseRoyaltyText { 0% { color: #00ff88; text-shadow: 0 0 2px #00ff88; } 100% { color: #ffffff; text-shadow: 0 0 15px #1de9b6; } }
+</style>
+
+<script>
+  // Append the remaining 5 Imperial Royalty designs seamlessly to complete the 25 variants catalog
+  if (Array.isArray(luxuryEngineV3.shopCatalog)) {
+    luxuryEngineV3.shopCatalog.push(
+      { id: "royalty_v1", class: "royalty_v1", name: "Jade Filament", price: 150, desc: "Clean polished green emerald wire trims." },
+      { id: "royalty_v2", class: "royalty_v2", name: "Dynasty Signet", price: 250, desc: "Sovereign dynasty gold-green filigree line patterns." },
+      { id: "royalty_v3", class: "royalty_v3", name: "Palace Guard Aegis", price: 320, desc: "Reinforced royal court treasury heavy lock guard." },
+      { id: "royalty_v4", class: "royalty_v4", name: "Reliquary Enclosure", price: 450, desc: "Gilded imperial palace treasury security room shield." },
+      { id: "royalty_v5", class: "royalty_v5", name: "Ascendant Crown Jade", price: 700, desc: "The absolute pinnacle of deep royal green emerald luxury." }
+    );
+  }
+</script>
+
+<script>
+  // Robust button insertion injector loops regardless of browser latency loads
+  (function injectShopButton() {
+    const tray = document.querySelector(".vault-utilities-tray");
+    if (tray) {
+      if (!document.getElementById("shop-trigger-btn")) {
+        const shopBtn = document.createElement("button");
+        shopBtn.id = "shop-trigger-btn"; shopBtn.className = "util-btn";
+        shopBtn.innerHTML = "🛒 Skin Matrix";
+        shopBtn.onclick = () => luxuryEngineV3.toggleModal('shop-modal');
+        tray.appendChild(shopBtn);
+      }
+    } else { setTimeout(injectShopButton, 100); }
+  })();
+
+  // Render out the scrolling catalog elements matching item database states
+  luxuryEngineV3.renderShopMarketplace = function() {
+    const grid = document.getElementById("shop-skin-grid"); if (!grid) return;
+    document.getElementById("shop-dust-balance").innerText = this.goldDust;
+    grid.innerHTML = "";
+
+    this.shopCatalog.forEach(skin => {
+      const isUnlocked = this.unlockedSkins.includes(skin.id);
+      const isEquipped = this.equippedSkin === skin.id;
+      
+      let buttonHTML = "";
+      if (isEquipped) {
+        buttonHTML = `<button class="skin-buy-btn equipped">Equipped</button>`;
+      } else if (isUnlocked) {
+        buttonHTML = `<button class="skin-buy-btn" onclick="luxuryEngineV3.equipSkinItem('${skin.id}')">Equip</button>`;
+      } else {
+        buttonHTML = `<button class="skin-buy-btn" onclick="luxuryEngineV3.purchaseSkinItem('${skin.id}', ${skin.price})">${skin.price} ✨</button>`;
+      }
+
+      const row = document.createElement("div");
+      row.className = "skin-shop-row";
+      row.innerHTML = `
+        <div class="skin-info-pane">
+          <div class="skin-info-title" style="color:${isEquipped ? '#bf953f' : '#ffffff'};">${skin.name}</div>
+          <div class="skin-info-desc">${skin.desc}</div>
+        </div>
+        ${buttonHTML}
+      `;
+      grid.appendChild(row);
+    });
+  };
+
+  // Process item transactions: Purchasing checks
+  luxuryEngineV3.purchaseSkinItem = function(skinId, price) {
+    if (this.goldDust >= price && !this.unlockedSkins.includes(skinId)) {
+      this.goldDust -= price;
+      this.unlockedSkins.push(skinId);
+      this.equipSkinItem(skinId);
+    } else {
+      alert("⚠️ Insufficient Gold Dust! Open more vaults to extract currency residues.");
+    }
+  };
+
+  // Process item transactions: Equipping skins
+  luxuryEngineV3.equipSkinItem = function(skinId) {
+    this.equippedSkin = skinId;
+    this.applySkinVisualShader(skinId);
+    this.renderShopMarketplace();
+    if (typeof this.saveCollectionToStorage === "function") this.saveCollectionToStorage();
+  };
+
+  // Inject structural vector style overrides instantly on target crate components
+  luxuryEngineV3.applySkinVisualShader = function(skinId) {
+    const root = document.querySelector(".luxury-vault-v3"); if (!root) return;
+    const outerBorder = root.querySelector(".gold-chassis-outer");
+    const innerBorder = root.querySelector(".gold-chassis-inner");
+    const heading = root.querySelector(".metallic-gold-text");
+    const lid = root.querySelector(".vault-lid-v3");
+    const body = root.querySelector(".vault-body-v3");
+    const vLaser = root.querySelector(".laser-seal-v");
+    const hLaser = root.querySelector(".laser-seal-h");
+
+    // Comprehensive styling reset across all targeted sub-elements
+    const skinSuffixes = ["cyber_v1", "cyber_v2", "cyber_v3", "cyber_v4", "cyber_v5", "glacial_v1", "glacial_v2", "glacial_v3", "glacial_v4", "glacial_v5", "nebula_v1", "nebula_v2", "nebula_v3", "nebula_v4", "nebula_v5", "volcanic_v1", "volcanic_v2", "volcanic_v3", "volcanic_v4", "volcanic_v5", "royalty_v1", "royalty_v2", "royalty_v3", "royalty_v4", "royalty_v5"];
+    
+    [outerBorder, innerBorder, heading, lid, body, vLaser, hLaser].forEach(el => {
+      if (el) {
+        skinSuffixes.forEach(sf => {
+          el.classList.remove(`skin-${sf}-outer`, `skin-${sf}-inner`, `skin-${sf}-text`, `skin-${sf}-lid`, `skin-${sf}-body`, `skin-${sf}-laser`);
+        });
+      }
+    });
+
+    // Revert straight back to factory look if reset option was fired
+    if (skinId === "default") {
+      if (heading) heading.innerText = "👑 Vault Matrix v3";
+      return; 
+    }
+
+    const config = this.shopCatalog.find(s => s.id === skinId);
+    if (!config) return;
+
+    const sc = config.class;
+    if (outerBorder) outerBorder.classList.add(`skin-${sc}-outer`);
+    if (innerBorder) innerBorder.classList.add(`skin-${sc}-inner`);
+    if (heading) {
+      heading.classList.add(`skin-${sc}-text`);
+      heading.innerText = `⚡ ${config.name}`;
+    }
+    if (lid) lid.classList.add(`skin-${sc}-lid`);
+    if (body) body.classList.add(`skin-${sc}-body`);
+    if (vLaser) vLaser.classList.add(`skin-${sc}-laser`);
+    if (hLaser) hLaser.classList.add(`skin-${sc}-laser`);
+  };
+
+  // Override main handlers to capture and draw the catalog window panels when selected
+  const parentStoreToggle = luxuryEngineV3.toggleModal;
+  luxuryEngineV3.toggleModal = function(modalId) {
+    parentStoreToggle.call(this, modalId);
+    if (modalId === 'shop-modal') this.renderShopMarketplace();
+  };
+
+  // Expand save behaviors to cleanly serialize economic variables data
+  const parentSaveState = luxuryEngineV3.saveCollectionToStorage;
+  luxuryEngineV3.saveCollectionToStorage = function() {
+    parentSaveState.call(this);
+    localStorage.setItem("luxury_vault_v3_economy", JSON.stringify({
+      dust: this.goldDust, equipped: this.equippedSkin, unlocked: this.unlockedSkins
+    }));
+  };
+
+  // Expand load state recoveries to apply skins and currency balances on visit launch
+  const parentLoadState = luxuryEngineV3.loadCollectionFromStorage;
+  luxuryEngineV3.loadCollectionFromStorage = function() {
+    parentLoadState.call(this);
+    const economyRaw = localStorage.getItem("luxury_vault_v3_economy");
+    if (economyRaw) {
+      const parsed = JSON.parse(economyRaw);
+      this.goldDust = parsed.dust || 0;
+      this.equippedSkin = parsed.equipped || "default";
+      this.unlockedSkins = parsed.unlocked || ["default"];
+      this.applySkinVisualShader(this.equippedSkin);
+    }
+  };
+</script>
+
+<div class="vault-market-ticker-wrap">
+  <div class="ticker-header-label">LIVE EXTRACTION EXCHANGE RATES (UPDATES EVERY 1m):</div>
+  <div class="ticker-scroll-container">
+    <div id="live-market-ticker-text" class="ticker-moving-text">
+      Connecting to security market stream...
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Premium Dark Metallic Scrolling Ticker Styling */
+  .vault-market-ticker-wrap {
+    max-width: 440px;
+    margin: 12px auto 0 auto;
+    background: #000000;
+    border: 1px solid #22180a;
+    border-radius: 6px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    font-family: monospace;
+    overflow: hidden;
+  }
+  .ticker-header-label {
+    color: #555555;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    text-align: left;
+  }
+  .ticker-scroll-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    background: #050505;
+    padding: 4px;
+    border-radius: 3px;
+  }
+  .ticker-moving-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: luxuryTickerMove 20s linear infinite;
+    font-size: 0.75rem;
+    color: #aaaaaa;
+  }
+  .ticker-moving-text span {
+    margin-right: 25px;
+    font-weight: bold;
+  }
+  @keyframes luxuryTickerMove {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+
+  /* Liquidation button inside collection card slot grids */
+  .luxury-vault-v3 .ledger-liquidate-btn {
+    display: block;
+    width: 100%;
+    background: #111111;
+    color: #ef4444;
+    border: 1px solid #331111;
+    font-size: 0.55rem;
+    font-weight: 800;
+    margin-top: 4px;
+    padding: 2px 0;
+    border-radius: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .luxury-vault-v3 .ledger-liquidate-btn:hover {
+    background: #ef4444;
+    color: #000000;
+    border-color: #ffffff;
+  }
+</style>
+
+<script>
+  // Declare base values for item liquidation payouts inside the wallet engine
+  luxuryEngineV3.marketPrices = { uncommon: 15, common: 30, rare: 60, legendary: 150, mythic: 400 };
+  luxuryEngineV3.marketTrends = { uncommon: 0, common: 0, rare: 0, legendary: 0, mythic: 0 };
+
+  // 1. Core Simulator Module: Updates asset worth indices every 60 seconds
+  luxuryEngineV3.cycleMarketExchangeRates = function() {
+    const ranks = ["uncommon", "common", "rare", "legendary", "mythic"];
+    const basePrices = { uncommon: 15, common: 30, rare: 60, legendary: 150, mythic: 400 };
+    
+    let tickerHTML = "";
+
+    ranks.forEach(rk => {
+      // Calculate a market swing percentage fluctuation between -25% and +25%
+      const variance = (Math.random() * 50 - 25) / 100;
+      this.marketTrends[rk] = Math.round(variance * 100);
+      
+      // Calculate final modified price matching current minute trends
+      this.marketPrices[rk] = Math.max(5, Math.round(basePrices[rk] * (1 + variance)));
+
+      // Choose color indicators depending on value direction vectors
+      const directionColor = this.marketTrends[rk] >= 0 ? "#00ff88" : "#ef4444";
+      const directionArrow = this.marketTrends[rk] >= 0 ? "▲" : "▼";
+      const formatRank = rk.toUpperCase();
+
+      tickerHTML += `<span>${formatRank}: <strong style="color:#ffffff;">${this.marketPrices[rk]}✨</strong> <span style="color:${directionColor};">${directionArrow} ${Math.abs(this.marketTrends[rk])}%</span></span>`;
+    });
+
+    // Push values onto the moving ticker layer
+    const textNode = document.getElementById("live-market-ticker-text");
+    if (textNode) {
+      textNode.innerHTML = tickerHTML;
+    }
+
+    // Refresh active collection cards if currently open on user screen views
+    if (document.getElementById("collection-modal")?.classList.contains("active")) {
+      this.renderCollectionLedger();
+    }
+  };
+
+  // 2. Liquidate Transaction Broker: Swaps item for Dust at the current rate
+  luxuryEngineV3.liquidateItemInstance = function(itemId, rank, element) {
+    if (!Array.isArray(this.collectedItems)) return;
+
+    // Find the item index in memory
+    const targetIdx = this.collectedItems.findIndex(item => item.id === itemId);
+    if (targetIdx === -1) return;
+
+    // Calculate current payout matching the active minute's ticker value
+    const payoutValue = this.marketPrices[rank] || 10;
+    this.goldDust += payoutValue;
+
+    // Splice item permanently out of your collection storage list arrays logs
+    this.collectedItems.splice(targetIdx, 1);
+
+    // Sync all live interface components instantly
+    const countBadge = document.getElementById("collection-count");
+    if (countBadge) countBadge.innerText = this.collectedItems.length;
+    
+    const balanceText = document.getElementById("shop-dust-balance");
+    if (balanceText) balanceText.innerText = this.goldDust;
+
+    // Update your LocalStorage profile backup files
+    if (typeof this.saveCollectionToStorage === "function") {
+      this.saveCollectionToStorage();
+    }
+
+    // Refresh collection ledger view grid container elements cards layout
+    this.renderCollectionLedger();
+  };
+
+  // 3. Re-write Ledger Compiler to embed Liquidate actions buttons underneath slots
+  luxuryEngineV3.renderCollectionLedger = function() {
+    const msg = document.getElementById("empty-collection-msg");
+    const grid = document.getElementById("collection-grid");
+    if (!grid || !msg) return;
+
+    if (this.collectedItems.length === 0) {
+      msg.style.display = "block";
+      grid.style.display = "none";
+      return;
+    }
+
+    msg.style.display = "none";
+    grid.style.display = "grid";
+    grid.innerHTML = ""; 
+
+    this.collectedItems.forEach((item, index) => {
+      const texture = this.getTextureMatrix(item.name, item.rank);
+      const slotClass = `slot-${item.rank}`;
+      const currentWorth = this.marketPrices[item.rank] || 10;
+      
+      const itemSlot = document.createElement("div");
+      itemSlot.className = `ledger-card-slot ${slotClass}`;
+      itemSlot.style.display = "flex";
+      itemSlot.style.flexDirection = "column";
+      itemSlot.style.justifyContent = "space-between";
+      itemSlot.title = `${item.name}\nTier: ${item.rank.toUpperCase()}\n${item.description}`;
+      
+      // Inject slot structure with built-in instant sell button
+      itemSlot.innerHTML = `
+        <div>
+          <div class="ledger-icon-frame">${texture.item}</div>
+          <span class="ledger-id-lbl">${item.id}</span>
+        </div>
+        <button class="ledger-liquidate-btn" onclick="luxuryEngineV3.liquidateItemInstance('${item.id}', '${item.rank}', this)">
+          SELL (+${currentWorth}✨)
+        </button>
+      `;
+      grid.appendChild(itemSlot);
+    });
+  };
+
+  // Launch real-time ticker stream tracking sequences instantly on layout load
+  (function runLiveMarketTicker() {
+    if (typeof luxuryEngineV3.rewardsDatabase !== "undefined") {
+      // Execute ticker updates immediately on launch loop triggers
+      luxuryEngineV3.cycleMarketExchangeRates();
+      // Schedule infinite loops to cycle prices every 60000ms (1 minute exactly)
+      setInterval(() => luxuryEngineV3.cycleMarketExchangeRates(), 60000);
+    } else {
+      setTimeout(runLiveMarketTicker, 50);
+    }
+  })();
+</script>
+
+<style>
+  /* Ensure the vault stage acts as a coordinate origin for positioning */
+  .luxury-vault-v3 .vault-stage-backdrop {
+    position: relative;
+  }
+  
+  /* Circular Floating Analytics Portal Gateway Trigger */
+  .luxury-vault-v3 .vault-floating-trade-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #000000;
+    border: 1.5px solid #bf953f;
+    color: #fcf6ba;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+    transition: all 0.2s ease-in-out;
+  }
+  .luxury-vault-v3 .vault-floating-trade-btn:hover {
+    transform: scale(1.08);
+    background: #111111;
+    border-color: #fcf6ba;
+    box-shadow: 0 0 12px rgba(191, 149, 63, 0.6);
+  }
+</style>
+
+<script>
+  (function injectFloatingAnchor() {
+    const backdropStage = document.querySelector(".vault-stage-backdrop");
+    if (backdropStage) {
+      if (!document.getElementById("floating-trade-portal-trigger")) {
+        const portalNode = document.createElement("div");
+        portalNode.id = "floating-trade-portal-trigger";
+        portalNode.className = "vault-floating-trade-btn";
+        portalNode.title = "Access Quantum Exchange Matrix";
+        portalNode.innerHTML = "📊";
+        portalNode.onclick = () => luxuryEngineV3.toggleModal('exchange-market-modal');
+        backdropStage.appendChild(portalNode);
+      }
+    } else {
+      setTimeout(injectFloatingAnchor, 100);
+    }
+  })();
+</script>
+
+<div id="exchange-market-modal" class="vault-modal-overlay" onclick="luxuryEngineV3.handleModalClick(event, 'exchange-market-modal')">
+  <div class="vault-modal-content" style="max-width: 410px;">
+    <div class="modal-header">
+      <h3>📈 Vault Index Exchange</h3>
+      <span class="close-modal" onclick="luxuryEngineV3.toggleModal('exchange-market-modal')">&times;</span>
+    </div>
+    <div class="modal-body" style="padding: 12px;">
+      <div class="modal-section-title" style="color: #fcf6ba; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-align: center; margin-bottom: 4px;">✨ FINANCIAL SPECULATION TERMINAL ✨</div>
+      <p style="color:#555; font-size:0.65rem; text-align:center; margin:0 0 12px 0;">Ticker: $VLTM (Vault Premium Index). Price ticks dynamically every minute.</p>
+
+      <div class="market-analytics-chassis">
+        <div class="market-chart-header">
+          <span style="color:#aaa; font-size:0.75rem;">$VLTM Value:</span>
+          <strong id="live-stock-price-lbl" style="color:#fff; font-size:1.1rem; font-family:monospace;">100.00 ✨</strong>
+          <span id="live-stock-trend-badge" style="font-size:0.7rem; font-weight:bold; font-family:monospace; margin-left:5px;">(+0.00%)</span>
+        </div>
+
+        <div class="graph-viewport-wrap">
+          <canvas id="market-rendering-graph-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="exchange-broker-control-desk">
+        <div class="broker-wallet-row">
+          <div class="broker-wallet-col">Available Balance: <strong id="broker-dust-bal" style="color:#fcf6ba;">0 ✨</strong></div>
+          <div class="broker-wallet-col">Shares Owned: <strong id="broker-shares-bal" style="color:#00ff88;">0 Units</strong></div>
+        </div>
+        
+        <div class="broker-transaction-buttons-grid">
+          <button class="broker-trade-action-btn buy-action" onclick="luxuryEngineV3.executeStockTradeTransaction('BUY')">
+            BUY 1 SHARE (<span class="btn-live-price-sub">100</span>✨)
+          </button>
+          <button class="broker-trade-action-btn sell-action" onclick="luxuryEngineV3.executeStockTradeTransaction('SELL')">
+            SELL 1 SHARE (<span class="btn-live-price-sub">100</span>✨)
+          </button>
+        </div>
+        <p style="color:#444; font-size:0.6rem; text-align:center; margin:10px 0 0 0; line-height:1.2;">Note: Index liquidations execute matching live trading tick values instantaneously. Leverage risks are systemic.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Premium Dark Metallic Exchange Board Style Formats */
+  .market-analytics-chassis {
+    background: #050505;
+    border: 1px solid #22180a;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+  }
+  .market-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #111;
+    padding-bottom: 6px;
+  }
+  .graph-viewport-wrap {
+    width: 100%;
+    height: 120px;
+    background: #000000;
+    border: 1px solid #111111;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  #market-rendering-graph-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Broker Interface Forms styling configuration */
+  .exchange-broker-control-desk {
+    background: #050505;
+    border: 1px solid #111111;
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  .broker-wallet-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #888888;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #111;
+    padding-bottom: 8px;
+  }
+  .broker-transaction-buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .broker-trade-action-btn {
+    border: none;
+    padding: 10px 6px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: sans-serif;
+  }
+  .broker-trade-action-btn.buy-action {
+    background: linear-gradient(135deg, #00aa50 0%, #00ff88 100%);
+    color: #000000;
+  }
+  .broker-trade-action-btn.sell-action {
+    background: linear-gradient(135deg, #8b0000 0%, #ef4444 100%);
+    color: #ffffff;
+  }
+  .broker-trade-action-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+  }
+</style>
+
+<script>
+  // Instantiate broker share ledger metrics memory configurations
+  luxuryEngineV3.stockPrice = 100.00;
+  luxuryEngineV3.sharesOwned = 0;
+  // Pre-seed baseline timeline with historical data values for initial chart render
+  luxuryEngineV3.priceHistory = [95, 98, 94, 99, 102, 100];
+
+  // 1. Chart Drawing Engine Module: Renders real-time continuous spark-lines curves onto canvas
+  luxuryEngineV3.drawMarketVisualGraph = function() {
+    const canvas = document.getElementById("market-rendering-graph-canvas");
+    if (!canvas) return;
+    
+    // Sync canvas drawing scale pixel densities safely
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+    
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Render underlying background grid metrics
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) {
+      let horizontalGridLineY = (h / 4) * i;
+      ctx.beginPath(); ctx.moveTo(0, horizontalGridLineY); ctx.lineTo(w, horizontalGridLineY); ctx.stroke();
+    }
+
+    if (this.priceHistory.length < 2) return;
+
+    // Calculate scaling ratios based on historical peak/valley spikes profiles
+    const minVal = Math.min(...this.priceHistory) * 0.98;
+    const maxVal = Math.max(...this.priceHistory) * 1.02;
+    const range = maxVal - minVal;
+
+    const pointsCount = this.priceHistory.length;
+    const stepX = w / (pointsCount - 1);
+
+    // Build drawing path vectors coordinate mapping chains
+    ctx.beginPath();
+    
+    this.priceHistory.forEach((price, index) => {
+      let pointX = index * stepX;
+      let pointY = h - ((price - minVal) / range) * h;
+      
+      if (index === 0) {
+        ctx.moveTo(pointX, pointY);
+      } else {
+        ctx.lineTo(pointX, pointY);
+      }
+    });
+
+    // Colorize the trend line matching the direction vector signature properties
+    const marketIsUp = this.priceHistory[pointsCount - 1] >= this.priceHistory[pointsCount - 2];
+    ctx.strokeStyle = marketIsUp ? "#00ff88" : "#ef4444";
+    ctx.lineWidth = 2.5;
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = marketIsUp ? "#00ff88" : "#ef4444";
+    ctx.stroke();
+    
+    // Completely wipe shadowing hooks parameters cleanly right after trace completes
+    ctx.shadowBlur = 0;
+
+    // Draw dynamic glowing bottom neon drop field gradient backgrounds area layers
+    ctx.lineTo((pointsCount - 1) * stepX, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    const fillGradient = ctx.createLinearGradient(0, 0, 0, h);
+    fillGradient.addColorStop(0, marketIsUp ? "rgba(0,255,136,0.12)" : "rgba(239,68,68,0.12)");
+    fillGradient.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fillGradient;
+    ctx.fill();
+  };
+
+  // 2. Continuous Financial Ticker Update Module: Fired on every minute cycle ticks pass
+  luxuryEngineV3.tickStockMarketSimulation = function() {
+    // Generate a random market delta factor movement percentage between -12% and +14%
+    const indexSwingFactor = (Math.random() * 26 - 12) / 100;
+    const calculatedOldPrice = this.stockPrice;
+    
+    this.stockPrice = Math.max(10, parseFloat((this.stockPrice * (1 + indexSwingFactor)).toFixed(2)));
+    
+    // Append the newly captured ticker parameter inside price tracker arrays profiles logs
+    this.priceHistory.push(this.stockPrice);
+    if (this.priceHistory.length > 24) {
+      this.priceHistory.shift(); // Cap data index arrays length buffer sizes to keep chart smooth
+    }
+
+    // Determine current trend percentage markers
+    const percentChangeValue = ((this.stockPrice - calculatedOldPrice) / calculatedOldPrice) * 100;
+    const isPositiveVector = percentChangeValue >= 0;
+
+    // Update real-time modal interfaces DOM targets configurations values view text hooks
+    const priceTextNode = document.getElementById("live-stock-price-lbl");
+    const trendBadgeNode = document.getElementById("live-stock-trend-badge");
+    const subLabelsNodes = document.querySelectorAll(".btn-live-price-sub");
+
+    if (priceTextNode) priceTextNode.innerText = `${this.stockPrice.toFixed(2)} ✨`;
+    if (trendBadgeNode) {
+      trendBadgeNode.innerText = `${isPositiveVector ? '+' : ''}${percentChangeValue.toFixed(2)}%`;
+      trendBadgeNode.style.color = isPositiveVector ? "#00ff88" : "#ef4444";
+    }
+    if (subLabelsNodes) {
+      subLabelsNodes.forEach(lbl => lbl.innerText = Math.round(this.stockPrice));
+    }
+
+    // Re-draw canvas vectors mapping hooks instances right on schedule updates
+    if (document.getElementById("exchange-market-modal")?.classList.contains("active")) {
+      this.drawMarketVisualGraph();
+      this.syncBrokerAccountInformationFields();
+    }
+  };
+
+  // 3. Broker Interface Sync Engine
+  luxuryEngineV3.syncBrokerAccountInformationFields = function() {
+    const balText = document.getElementById("broker-dust-bal");
+    const sharesText = document.getElementById("broker-shares-bal");
+    
+    if (balText) balText.innerText = `${this.goldDust} ✨`;
+    if (sharesText) sharesText.innerText = `${this.sharesOwned} Units`;
+  };
+
+  luxuryEngineV3.executeStockTradeTransaction = function(actionType) {
+    const tradeExecutionPrice = Math.round(this.stockPrice);
+    
+    if (actionType === "BUY") {
+      if (this.goldDust >= tradeExecutionPrice) {
+        this.goldDust -= tradeExecutionPrice;
+        this.sharesOwned++;
+      } else {
+        alert("⚠️ Transaction Declined: Insufficient Gold Dust liquidity available to clear order book.");
+        return;
+      }
+    } else if (actionType === "SELL") {
+      if (this.sharesOwned > 0) {
+        this.sharesOwned--;
+        this.goldDust += tradeExecutionPrice;
+      } else {
+        alert("⚠️ Transaction Declined: Order routing error. Position hold balances empty.");
+        return;
+      }
+    }
+
+    this.syncBrokerAccountInformationFields();
+    
+    const shopDustBalanceElement = document.getElementById("shop-dust-balance");
+    if (shopDustBalanceElement) shopDustBalanceElement.innerText = this.goldDust;
+
+    if (typeof this.saveCollectionToStorage === "function") {
+      this.saveCollectionToStorage();
+    }
+  };
+</script>
+
+<script>
+  // Intercept the modal toggle sequence to safely target and re-scale graph canvases
+  const baseExchangeToggle = luxuryEngineV3.toggleModal;
+  luxuryEngineV3.toggleModal = function(modalId) {
+    baseExchangeToggle.call(this, modalId);
+    if (modalId === 'exchange-market-modal') {
+      // Dynamic timeout guarantees dimensions stabilize cleanly inside modal DOM layers before painting vector lines
+      setTimeout(() => {
+        this.drawMarketVisualGraph();
+        this.syncBrokerAccountInformationFields();
+      }, 50);
+    }
+  };
+
+  // Extend your primary economy saving structure to map out portfolio balances
+  const baseSaveStateEconomy = luxuryEngineV3.saveCollectionToStorage;
+  luxuryEngineV3.saveCollectionToStorage = function() {
+    baseSaveStateEconomy.call(this);
+    localStorage.setItem("luxury_vault_v3_economy", JSON.stringify({
+      dust: this.goldDust,
+      equipped: this.equippedSkin,
+      unlocked: this.unlockedSkins,
+      stockShares: this.sharesOwned,
+      basePrice: this.stockPrice,
+      indexHistory: this.priceHistory
+    }));
+  };
+
+  // Extend primary state extraction to retrieve accounting variables on load
+  const baseLoadStateEconomy = luxuryEngineV3.loadCollectionFromStorage;
+  luxuryEngineV3.loadCollectionFromStorage = function() {
+    baseLoadStateEconomy.call(this);
+    const economyRaw = localStorage.getItem("luxury_vault_v3_economy");
+    if (economyRaw) {
+      const parsed = JSON.parse(economyRaw);
+      this.sharesOwned = parsed.stockShares || 0;
+      this.stockPrice = parsed.basePrice || 100.00;
+      this.priceHistory = parsed.indexHistory || [85, 92, 88, 95, 104, 98, 100];
+    }
+  };
+
+  // Establish infinite simulation tick timer routines
+  (function runLiveExchangeSimulatorStream() {
+    if (typeof luxuryEngineV3.marketPrices !== "undefined") {
+      // Ticks automatically every 60000ms (exactly 1 minute)
+      setInterval(() => luxuryEngineV3.tickStockMarketSimulation(), 60000);
+      luxuryEngineV3.tickStockMarketSimulation(); // Core seed execution on boot runtime pass
+    } else {
+      setTimeout(runLiveExchangeSimulatorStream, 50);
+    }
+  })();
+</script>
+
+<style>
+  /* Modify the ticker sub-header description to match the 1-second interval */
+  #exchange-market-modal .modal-body p {
+    color: #888888 !important;
+  }
+  #exchange-market-modal .modal-body p::after {
+    content: " [HIGH FREQUENCY CORE INSTALLED]";
+    color: #bf953f;
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  // Completely clear any previous slow minute-based timers to prevent memory leaks
+  if (luxuryEngineV3._marketIntervalId) {
+    clearInterval(luxuryEngineV3._marketIntervalId);
+  }
+
+  // 1. Core Simulator Module: Accelerated to update asset worth index values every 1 second
+  luxuryEngineV3.tickStockMarketSimulation = function() {
+    // Generate a tighter, high-frequency random market swing percentage between -1.5% and +1.8% per second
+    const indexSwingFactor = (Math.random() * 3.3 - 1.5) / 100;
+    const calculatedOldPrice = this.stockPrice;
+    
+    this.stockPrice = Math.max(10, parseFloat((this.stockPrice * (1 + indexSwingFactor)).toFixed(2)));
+    
+    // Append the newly captured ticker data parameter inside your historical data array
+    this.priceHistory.push(this.stockPrice);
+    if (this.priceHistory.length > 35) {
+      this.priceHistory.shift(); // Slightly expand chart buffer memory for a smoother real-time timeline flow
+    }
+
+    // Determine current trend percentage markers
+    const percentChangeValue = ((this.stockPrice - calculatedOldPrice) / calculatedOldPrice) * 100;
+    const isPositiveVector = percentChangeValue >= 0;
+
+    // Update real-time modal interfaces DOM text nodes
+    const priceTextNode = document.getElementById("live-stock-price-lbl");
+    const trendBadgeNode = document.getElementById("live-stock-trend-badge");
+    const subLabelsNodes = document.querySelectorAll(".btn-live-price-sub");
+
+    if (priceTextNode) priceTextNode.innerText = `${this.stockPrice.toFixed(2)} ✨`;
+    if (trendBadgeNode) {
+      trendBadgeNode.innerText = `${isPositiveVector ? '+' : ''}${percentChangeValue.toFixed(2)}%`;
+      trendBadgeNode.style.color = isPositiveVector ? "#00ff88" : "#ef4444";
+    }
+    if (subLabelsNodes) {
+      subLabelsNodes.forEach(lbl => lbl.innerText = Math.round(this.stockPrice));
+    }
+
+    // Re-draw canvas vectors and update trading desk data fields if the modal window is actively open
+    if (document.getElementById("exchange-market-modal")?.classList.contains("active")) {
+      this.drawMarketVisualGraph();
+      this.syncBrokerAccountInformationFields();
+    }
+  };
+
+  // 2. Clear out original minute loops and bind the new high-frequency 1-second system worker
+  (function accelerateTradingMatrixStream() {
+    // Ensure market logic configurations are stable before injecting the continuous execution thread
+    if (typeof luxuryEngineV3.priceHistory !== "undefined") {
+      
+      // Force an immediate calculation cycle to wipe out layout delays on boot load
+      luxuryEngineV3.tickStockMarketSimulation();
+      
+      // Bind a clean 1000ms loop to update the graph and price tickers every single second
+      luxuryEngineV3._marketIntervalId = setInterval(() => {
+        luxuryEngineV3.tickStockMarketSimulation();
+      }, 1000);
+      
+    } else {
+      // Re-queue verification block after 50ms if files are still computing in internal memory
+      setTimeout(accelerateTradingMatrixStream, 50);
+    }
+  })();
+</script>
+
+<style>
+  /* Flash Red Critical Overlay alert warning text indicator */
+  .market-crash-active-lbl {
+    color: #ef4444 !important;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    animation: flashAlertText 0.5s infinite alternate;
+    display: none;
+    text-align: center;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  @keyframes flashAlertText {
+    0% { opacity: 0.3; text-shadow: 0 0 2px rgba(239,68,68,0.2); }
+    100% { opacity: 1; text-shadow: 0 0 10px rgba(239,68,68,0.8); }
+  }
+</style>
+
+<script>
+  // Append new systemic risk parameters to your active engine instance configuration profile
+  luxuryEngineV3.marketState = "normal"; // States: "normal", "crashed", "recovering"
+  luxuryEngineV3.crashTimer = 0;
+  luxuryEngineV3.preCrashPrice = 100;
+
+  // Create the warning display container element dynamically inside the layout footer module
+  document.addEventListener("DOMContentLoaded", () => {
+    const marketBody = document.querySelector("#exchange-market-modal .modal-body");
+    if (marketBody && !document.getElementById("vault-crash-ticker-alert")) {
+      const alertNode = document.createElement("div");
+      alertNode.id = "vault-crash-ticker-alert";
+      alertNode.className = "market-crash-active-lbl";
+      alertNode.innerText = "⚠️ SYSTEMIC FAULT DETECTED: VALUE COLLAPSE IN PROGRESS ⚠️";
+      marketBody.insertBefore(alertNode, marketBody.querySelector(".exchange-broker-control-desk"));
+    }
+  });
+
+  // Overwrite the high-frequency ticker engine loop to manage crash risks and recovery curves
+  const parentHighFreqSimulationTick = luxuryEngineV3.tickStockMarketSimulation;
+  luxuryEngineV3.tickStockMarketSimulation = function() {
+    const alertLabel = document.getElementById("vault-crash-ticker-alert");
+    const calculatedOldPrice = this.stockPrice;
+    
+    // Core State Machine Router
+    if (this.marketState === "normal") {
+      // 1. Evaluate unpredictable Black Swan occurrence (0.1% chance every single second)
+      if (Math.random() < 0.001 && this.stockPrice > 30) {
+        this.marketState = "crashed";
+        this.preCrashPrice = this.stockPrice;
+        
+        // Pick a catastrophic loss multiplier between 80% and 95% total drop value
+        const crashLossMultiplier = 0.05 + (Math.random() * 0.15); 
+        this.stockPrice = parseFloat((this.stockPrice * crashLossMultiplier).toFixed(2));
+        
+        // Roll a random duration to lock the market down at rock bottom (30 to 180 seconds)
+        this.crashTimer = Math.floor(Math.random() * 151) + 30;
+        
+        if (alertLabel) alertLabel.style.display = "block";
+      } else {
+        // Run standard market fluctuations from Part 18 if no crash is rolled
+        parentHighFreqSimulationTick.call(this);
+        return;
+      }
+    } 
+    else if (this.marketState === "crashed") {
+      // 2. Trapped at Rock Bottom: Volatility is heavily suppressed to stay depressed
+      this.crashTimer--;
+      
+      // Tiny flat variations to simulate a flatlining zombie index curve ticker
+      const flatliningFluctuation = (Math.random() * 2 - 1.1) / 100;
+      this.stockPrice = Math.max(2, parseFloat((this.stockPrice * (1 + flatliningFluctuation)).toFixed(2)));
+      
+      if (this.crashTimer <= 0) {
+        this.marketState = "recovering";
+        if (alertLabel) alertLabel.innerText = "🔄 SYSTEM STABILIZING: SUBTLE RAMP RECOVERY ACTIVE 🔄";
+      }
+    } 
+    else if (this.marketState === "recovering") {
+      // 3. Subtle Climb Recovery: Smoothly trends upward back toward original levels
+      // Steady, guaranteed tiny upward velocity delta ticks curve (+0.2% to +0.8% per second)
+      const smoothRecoveryClimbFactor = (Math.random() * 0.6 + 0.2) / 100;
+      this.stockPrice = parseFloat((this.stockPrice * (1 + smoothRecoveryClimbFactor)).toFixed(2));
+      
+      // If the index successfully regains its baseline position, reset back to normal volatility
+      if (this.stockPrice >= this.preCrashPrice * 0.9) {
+        this.marketState = "normal";
+        if (alertLabel) {
+          alertLabel.style.display = "none";
+          alertLabel.innerText = "⚠️ SYSTEMIC FAULT DETECTED: VALUE COLLAPSE IN PROGRESS ⚠️";
+        }
+      }
+    }
+
+    // Append current calculation instance properties down into your visual spark-line memory tracking registry array
+    this.priceHistory.push(this.stockPrice);
+    if (this.priceHistory.length > 35) {
+      this.priceHistory.shift();
+    }
+
+    // Calculate delta indicators for interface display texts
+    const percentChangeValue = ((this.stockPrice - calculatedOldPrice) / calculatedOldPrice) * 100;
+    const isPositiveVector = percentChangeValue >= 0;
+
+    const priceTextNode = document.getElementById("live-stock-price-lbl");
+    const trendBadgeNode = document.getElementById("live-stock-trend-badge");
+    const subLabelsNodes = document.querySelectorAll(".btn-live-price-sub");
+
+    if (priceTextNode) priceTextNode.innerText = `${this.stockPrice.toFixed(2)} ✨`;
+    if (trendBadgeNode) {
+      trendBadgeNode.innerText = `${isPositiveVector ? '+' : ''}${percentChangeValue.toFixed(2)}%`;
+      trendBadgeNode.style.color = isPositiveVector ? "#00ff88" : "#ef4444";
+    }
+    if (subLabelsNodes) {
+      subLabelsNodes.forEach(lbl => lbl.innerText = Math.round(this.stockPrice));
+    }
+
+    // Draw vector lines and update broker balances instantly if trading desk window pane is active
+    if (document.getElementById("exchange-market-modal")?.classList.contains("active")) {
+      this.drawMarketVisualGraph();
+      this.syncBrokerAccountInformationFields();
+    }
+  };
+</script>
+
+<script>
+  // Complete override module to inject true multi-directional market variety
+  luxuryEngineV3.tickStockMarketSimulation = function() {
+    const alertLabel = document.getElementById("vault-crash-ticker-alert");
+    const calculatedOldPrice = this.stockPrice;
+    
+    // Core State Machine Router
+    if (this.marketState === "normal") {
+      // 1. Check for the rare, unpredictable Black Swan Collapse Event (0.1% chance per second)
+      if (Math.random() < 0.001 && this.stockPrice > 40) {
+        this.marketState = "crashed";
+        this.preCrashPrice = this.stockPrice;
+        
+        // Catastrophic flash loss multiplier drops values sharply by 80% to 95%
+        const crashLossMultiplier = 0.05 + (Math.random() * 0.15); 
+        this.stockPrice = parseFloat((this.stockPrice * crashLossMultiplier).toFixed(2));
+        
+        // Set rock bottom flatline lockdown duration (30 to 120 seconds)
+        this.crashTimer = Math.floor(Math.random() * 91) + 30;
+        
+        if (alertLabel) {
+          alertLabel.style.display = "block";
+          alertLabel.innerText = "⚠️ DETECTED: CRYPTO-MATRIX MARKET CRASH IN PROGRESS ⚠️";
+        }
+      } else {
+        // 2. TRUE BALANCED VARIETY OSCILLATOR (Normal Market State Runes)
+        // Mathematically balanced bounds (-4.5% to +4.5% max swing per second)
+        // This ensures the market can naturally trade down, move sideways, or climb in cycles
+        const dynamicMarketSwing = (Math.random() * 9.0 - 4.5) / 100;
+        
+        // Injects a small micro-momentum bias to create natural wavy trends instead of completely random jagged spikes
+        if (!this._marketMomentum) this._marketMomentum = 0;
+        this._marketMomentum = (this._marketMomentum * 0.7) + (dynamicMarketSwing * 0.3);
+        
+        this.stockPrice = parseFloat((this.stockPrice * (1 + this._marketMomentum)).toFixed(2));
+        
+        // Absolute base floor protection so the stock index price never falls to zero or goes negative
+        if (this.stockPrice < 5) this.stockPrice = 5.00;
+      }
+    } 
+    else if (this.marketState === "crashed") {
+      // 3. Trapped at Rock Bottom: Volatility flatlines sideways
+      this.crashTimer--;
+      
+      // Tight, balanced flatline movement (-1.2% to +1.2%) to simulate a horizontal dead market index
+      const flatliningFluctuation = (Math.random() * 2.4 - 1.2) / 100;
+      this.stockPrice = Math.max(2, parseFloat((this.stockPrice * (1 + flatliningFluctuation)).toFixed(2)));
+      
+      if (this.crashTimer <= 0) {
+        this.marketState = "recovering";
+        if (alertLabel) alertLabel.innerText = "🔄 CORE RECOVERY ENGAGED: SUBTLE UPWARD RAMP ACTIVE 🔄";
+      }
+    } 
+    else if (this.marketState === "recovering") {
+      // 4. Subtle Climb Recovery Phase
+      // Steady, tiny upward drift factor (+0.1% to +0.5% per second) to pull it back up
+      const smoothRecoveryClimbFactor = (Math.random() * 0.4 + 0.1) / 100;
+      this.stockPrice = parseFloat((this.stockPrice * (1 + smoothRecoveryClimbFactor)).toFixed(2));
+      
+      // Revert completely back to normal balanced random walk once index recovers 85% of its pre-crash value
+      if (this.stockPrice >= this.preCrashPrice * 0.85) {
+        this.marketState = "normal";
+        if (alertLabel) alertLabel.style.display = "none";
+      }
+    }
+
+    // Append the newly calculated tick down into your historical data array list buffer logs
+    this.priceHistory.push(this.stockPrice);
+    if (this.priceHistory.length > 35) {
+      this.priceHistory.shift();
+    }
+
+    // Process accounting and update display labels instantly matching active calculations
+    const percentChangeValue = ((this.stockPrice - calculatedOldPrice) / calculatedOldPrice) * 100;
+    const isPositiveVector = percentChangeValue >= 0;
+
+    const priceTextNode = document.getElementById("live-stock-price-lbl");
+    const trendBadgeNode = document.getElementById("live-stock-trend-badge");
+    const subLabelsNodes = document.querySelectorAll(".btn-live-price-sub");
+
+    if (priceTextNode) priceTextNode.innerText = `${this.stockPrice.toFixed(2)} ✨`;
+    if (trendBadgeNode) {
+      trendBadgeNode.innerText = `${isPositiveVector ? '+' : ''}${percentChangeValue.toFixed(2)}%`;
+      trendBadgeNode.style.color = isPositiveVector ? "#00ff88" : "#ef4444";
+    }
+    if (subLabelsNodes) {
+      subLabelsNodes.forEach(lbl => lbl.innerText = Math.round(this.stockPrice));
+    }
+
+    // Re-draw chart spark-lines and update trading desk metrics fields if modal frame is active
+    if (document.getElementById("exchange-market-modal")?.classList.contains("active")) {
+      this.drawMarketVisualGraph();
+      this.syncBrokerAccountInformationFields();
+    }
+  };
+</script>
+
+
+
